@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Turn local Git history into a weekly SVG with project aliases, a private Markdown draft and a GitMetro year map. One Python script, no dependencies.">
+<meta name="theme-color" content="#f5f4ed">
+<title>Git Weekcard · Your week across repositories</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%231b253e'/%3E%3Cpath d='M11 29V17' stroke='%23a89aff' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M20 29V7' stroke='%2354d8b8' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M29 29V13' stroke='%23ffa17e' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#1b253e;background:#f6f5ee;font:16px/1.55 "Segoe UI",Helvetica,Arial,sans-serif}
+header,main,footer{width:min(92%,1260px);margin:auto}
+header,footer,.links,.brand,.tabs,.legend,.actions{display:flex;align-items:center}
+header,footer,.legend{justify-content:space-between;gap:12px}
+header{padding:26px 0;border-bottom:1px solid #dcdeda}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
+a:hover{color:#5a42cc}
+.brand{font-weight:750;font-size:23px;letter-spacing:-1px;gap:10px}
+.brand svg{width:36px;height:36px}
+.links,.actions{gap:23px;font-size:15px;font-weight:600;flex-wrap:wrap}
+main{display:grid;grid-template-columns:0.86fr 1.35fr;align-items:center;gap:4.5%;padding:clamp(52px,9vh,120px) 0}
+h1{font-size:clamp(50px,5.2vw,80px);line-height:1.04;letter-spacing:-.064em;margin:0;font-weight:750}
+em{color:#614bd3;font-style:normal}
+p{max-width:40ch;font-size:clamp(17px,1.4vw,21px);color:#4d596f;margin:23px 0 30px}
+.actions a:first-child{color:white;background:#19243e;text-decoration:none;border-radius:11px;padding:15px 20px}
+.actions a:first-child:hover{background:#4735ae}
+small{display:block;color:#586379;margin-top:14px;font-size:14px}
+code{font:14px/1.65 "Cascadia Mono",Consolas,monospace}
+.sample{min-width:0;padding:clamp(16px,2.3vw,38px);border-radius:28px;background:radial-gradient(#7261bf28 1px,transparent 1px) 0 0 / 14px 14px,#e9e5fb;border:1px solid #dad4f4}
+.tabs{gap:5px;padding:4px;background:#ffffffa8;border:1px solid #d6d1ea;border-radius:30px;width:max-content;max-width:100%;margin:0 auto 25px}
+.tabs label{cursor:pointer;border-radius:30px;padding:8px 17px;display:block;font-size:14px;font-weight:650;white-space:nowrap}
+.tabs label:hover{background:white}
+input{position:absolute;opacity:0;width:1px;height:1px}
+#share:checked~.tabs [for=share],#notes:checked~.tabs [for=notes]{background:#1b253e;color:white}
+input:focus-visible~.tabs{outline:3px solid #7254d8;outline-offset:3px}
+#share:checked~.notes,#notes:checked~.share{display:none}
+.paper{display:block;width:100%;box-shadow:0 15px 25px -15px #30205e55;border-radius:3% / 6%}
+.notes .paper{aspect-ratio:960/508;overflow:auto;background:#fbfaf6;border:1px solid #dedfdc;padding:4% 5%;line-height:1.8}
+.notes code{display:block;color:#47556d;font-size:clamp(13px,1.05vw,16px)}
+.notes strong{display:block;font-size:clamp(16px,1.5vw,21px);margin:1.5% 0 1%}
+.notes b{color:#a43d21;font-size:13px}
+.legend{margin-top:20px;font-size:14px;line-height:1.4;color:#37365e;flex-wrap:wrap}
+.legend a{font-weight:650}
+footer{border-top:1px solid #dbdcd7;padding:28px 0 42px;flex-wrap:wrap;font-size:15px}
+footer code{background:#e8e8e0;padding:10px 14px;border-radius:8px;overflow-wrap:anywhere;user-select:all}
+@media(max-width:970px){
+ main{grid-template-columns:1fr;gap:40px;max-width:720px}
+ header,footer{max-width:720px}
+ p{max-width:51ch}h1 br{display:none}
+}
+@media(max-width:550px){
+ header{padding:19px 0}.brand{font-size:19px}.brand svg{width:29px;height:29px}
+ .links{font-size:13px;gap:12px}.actions{gap:16px;font-size:14px}
+ main{padding:36px 0;gap:28px}h1{font-size:clamp(42px,10vw,52px)}
+ p{margin:18px 0 22px}.sample{padding:15px 11px;border-radius:17px}
+ .notes .paper{aspect-ratio:auto;max-height:260px;border-radius:12px}
+ .tabs{margin-bottom:17px}.tabs label{padding:7px 11px;font-size:13px}
+ .legend{margin:15px 5px 0;font-size:13px}footer{gap:20px}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><svg aria-hidden="true" viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="#1b253e"/><g stroke-width="6" stroke-linecap="round"><path d="M11 29V17" stroke="#a89aff"/><path d="M20 29V7" stroke="#54d8b8"/><path d="M29 29V13" stroke="#ffa17e"/></g></svg>Git Weekcard</div>
+<nav class="links"><a lang="zh-CN" href="https://github.com/ShindaiAlice/git-weekcard/blob/main/README.zh-CN.md">中文说明</a><a href="https://github.com/ShindaiAlice/git-weekcard">GitHub ↗</a></nav>
+</header>
+<main>
+<section>
+<h1>Your week<br> across <em>repos.</em></h1>
+<p>Turn local Git history into a weekly card with project aliases. Keep the commit titles in a separate Markdown draft for yourself.</p>
+<div class="actions">
+<a href="https://github.com/ShindaiAlice/git-weekcard/releases/latest/download/git_weekcard.py">↓ Download .py</a>
+<a href="https://github.com/ShindaiAlice/git-weekcard#use-local-repositories">How to use it</a>
+</div>
+<small>Python 3.10+ and Git · Runs locally · MIT</small>
+</section>
+<section class="sample" aria-label="Fictional output previews">
+<input type="radio" id="share" name="output" checked>
+<input type="radio" id="notes" name="output">
+<div class="tabs"><label for="share">Share card</label><label for="notes">Private notes</label></div>
+<div class="share">
+<img class="paper" src="examples/week.svg" alt="A sample week with 47 commits across four projects and six active days">
+<div class="legend"><span>Dates and counts only</span><a href="examples/week.svg" download>Download SVG ↓</a></div>
+</div>
+<div class="notes">
+<div class="paper" tabindex="0">
+<b>PRIVATE · FICTIONAL EXCERPT</b>
+<strong>orchard · 21</strong>
+<code>– Move filters into the toolbar (#1)</code>
+<code>– Remember the active view (#2)</code>
+<code>– Test keyboard navigation (#3)</code>
+<strong>paper-kite · 14</strong>
+<code>– Cache the font manifest (#101)</code>
+<code>– Fix page breaks (#102)</code>
+</div>
+<div class="legend"><span>Project names, titles and short IDs</span><a href="examples/weekly.md" download>Download Markdown ↓</a></div>
+</div>
+</section>
+</main>
+<footer>
+<code>python git_weekcard.py --demo --card demo.svg --notes demo.md</code>
+<a href="https://shindaialice.github.io/GitMetro/?example=weekcard">Explore the sample year in GitMetro ↗</a>
+</footer>
+</body>
+</html>

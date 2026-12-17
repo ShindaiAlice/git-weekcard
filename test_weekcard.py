@@ -1,0 +1,166 @@
+"""Run with python -m unittest -v. All Git data lives in a temporary folder."""
+import json
+import os
+import subprocess as sp
+import sys
+import tempfile
+import unittest
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+import git_weekcard as tool
+
+
+HERE = Path(__file__).resolve().parent
+EMAIL = "mira@example.invalid"
+
+
+class WeekcardTest(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.work = Path(tmp.name)
+        self.root = self.work / "work"
+        self.root.mkdir()
+        self.env = dict(tool.git_env(), GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1",
+                        GIT_CONFIG_COUNT="0", PYTHONUTF8="1",
+                        GIT_AUTHOR_NAME="Test", GIT_COMMITTER_NAME="Test", GIT_COMMITTER_EMAIL=EMAIL)
+        self.svg = self.work / "week.svg"
+        self.md = self.work / "private.md"
+        self.json = self.work / "metro.json"
+
+    def run_tool(self, *params, fail=False):
+        proc = sp.run([sys.executable, str(HERE / "git_weekcard.py"), *map(str, params)],
+                      cwd=self.work, env=self.env, capture_output=True, encoding="utf-8", timeout=20)
+        self.assertEqual(proc.returncode, 2 if fail else 0, proc.stderr)
+        self.assertNotIn("Traceback", proc.stderr)
+        return proc.stderr
+
+    def git(self, repo, *params, **extra):
+        proc = sp.run(["git", "-C", str(repo), *params], env={**self.env, **extra},
+                      capture_output=True, encoding="utf-8", errors="replace", timeout=20)
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        return proc.stdout.strip()
+
+    def repo(self, name="内部 项目", email=EMAIL):
+        repo = self.root / name
+        repo.mkdir(parents=True)
+        self.git(repo, "init", "-b", "main")
+        if email:
+            self.git(repo, "config", "user.email", email)
+        return repo
+
+    def commit(self, repo, title="Secret", date="2025-01-01T01:02:03Z", author=EMAIL):
+        self.git(repo, "commit", "-m", title, "--allow-empty",
+                 GIT_AUTHOR_DATE=date, GIT_COMMITTER_DATE="2022-01-01T00:00:00Z", GIT_AUTHOR_EMAIL=author)
+        return self.git(repo, "rev-parse", "HEAD")[:10]
+
+    def test_demo_is_reproducible_without_git(self):
+        self.env["PATH"] = str(self.root)
+        self.run_tool("--demo", "--card", self.svg, "--notes", self.md, "--metro", self.json)
+        for path, fixture in [(self.svg, "week.svg"), (self.md, "weekly.md"), (self.json, "metro.json")]:
+            self.assertEqual(path.read_text("utf8"), (HERE / "examples" / fixture).read_text("utf8"))
+        self.assertTrue(json.loads(self.json.read_text("utf8"))["demo"])
+        ET.parse(self.svg)
+
+    def test_share_outputs_do_not_contain_git_strings(self):
+        repo = self.repo()
+        title = "机密 ``<script> [link](file:///hidden)`"
+        sha = self.commit(repo, title)
+        self.commit(repo, "Not mine", author="other@example.invalid")
+        self.run_tool(self.root, "--week", "2025-01-02", "--card", self.svg, "--notes", self.md, "--metro", self.json)
+        md = self.md.read_text("utf8")
+        self.assertIn("``` " + title + " ```", md)
+        self.assertIn(sha, md)
+        self.assertIn(repo.name, md)
+        self.assertNotIn("Not mine", md)
+        for path in [self.svg, self.json]:
+            for item in ["机密", EMAIL, repo.name, "Not mine", sha, "file://", "script", str(self.work)]:
+                self.assertNotIn(item, path.read_text("utf8"))
+        self.assertIn("Wed 1", ET.parse(self.svg).findtext("{http://www.w3.org/2000/svg}desc"))
+        self.assertEqual(json.loads(self.json.read_text("utf8"))["lines"][0]["counts"], [1] + [0] * 11)
+
+    def test_repeated_email_filter_and_all_authors(self):
+        repo = self.repo(email=None)
+        self.commit(repo)
+        self.commit(repo, "Other", author="team@example.invalid")
+        self.commit(repo, "Third", author="bot@example.invalid")
+        base = [self.root, "--week", "2025-01-01", "--notes", self.md]
+        self.assertIn("--email", self.run_tool(*base, fail=True))
+        self.run_tool(*base, "--email", EMAIL.upper(), "--email", "team@example.invalid")
+        self.assertIn("Other", self.md.read_text("utf8"))
+        self.assertNotIn("Third", self.md.read_text("utf8"))
+        self.run_tool(*base, "--force", "--all-authors")
+        self.assertIn("Third", self.md.read_text("utf8"))
+        self.assertFalse(self.svg.exists())
+
+    def test_all_branches_detached_head_clones_and_worktrees(self):
+        repo = self.repo("original")
+        self.commit(repo, "Base")
+        self.git(repo, "switch", "-c", "topic")
+        self.commit(repo, "Topic")
+        self.git(repo, "switch", "main")
+        self.git(repo, "clone", ".", str(self.root / "mirror"))
+        self.git(repo, "worktree", "add", "--detach", str(self.root / "sibling"))
+        self.commit(self.root / "sibling", "Detached")
+        self.git(repo, "switch", "-c", "branch")
+        self.commit(repo, "Third")
+        self.git(repo, "switch", "main")
+        self.git(repo, "merge", "--no-ff", "branch", "-m", "Merge noise",
+                 GIT_AUTHOR_DATE="2025-01-01T00:00:00Z", GIT_AUTHOR_EMAIL=EMAIL)
+        self.run_tool(self.root, "--week", "2025-01-01", "--notes", self.md, "--all-authors")
+        text = self.md.read_text("utf8")
+        for title in ("Base", "Topic", "Detached", "Third"):
+            self.assertEqual(text.count(title), 1)
+        self.assertNotIn("Merge noise", text)
+
+    def test_utc_year_is_independent_of_week_and_offset(self):
+        repo = self.repo()
+        self.commit(repo, "Old", "2024-12-30T00:01:00+08:00")
+        self.commit(repo, "New", "2025-01-01T01:00:00+08:00")
+        self.commit(repo, "Later", "2025-01-06T00:00:00+08:00")
+        self.run_tool(self.root, "--week", "2025-01-01", "--offset", "+08:00", "--notes", self.md,
+                      "--metro", self.json)
+        md = self.md.read_text("utf8")
+        for expected in ["Old", "New", "2024-12-30 – 2025-01-05 UTC+08:00"]:
+            self.assertIn(expected, md)
+        self.assertNotIn("Later", md)
+        self.assertEqual(json.loads(self.json.read_text("utf8"))["lines"][0]["counts"][0], 1)
+        self.run_tool(self.root, "--week", "2025-01-01", "--offset=-05:00", "--notes", self.md, "--force")
+        md = self.md.read_text("utf8")
+        self.assertIn("Later", md)
+        self.assertNotIn("Old", md)
+
+    def test_six_projects_and_duplicate_basenames(self):
+        for i in range(6):
+            self.commit(self.repo(f"team-{i}/app"), f"Work {i}")
+        self.run_tool(self.root, "--week", "2025-01-05", "--notes", self.md, "--card", self.svg, "--metro", self.json)
+        self.assertIn("others", self.svg.read_text("utf8"))
+        self.assertIn("project-06", self.md.read_text("utf8"))
+        data = json.loads(self.json.read_text("utf8"))
+        self.assertEqual(len(data["lines"]), 5)
+        self.assertTrue(data["partial"])
+
+    def test_no_matches_or_repositories(self):
+        self.assertIn("No Git", self.run_tool(self.root, fail=True))
+        self.repo(email=None)
+        self.commit(self.repo("node_modules/ignored"))
+        warning = self.run_tool(self.root, "--week", "2025-01-01")
+        self.assertIn("No matches", warning)
+        self.assertIn("No matching commits", self.svg.read_text("utf8"))
+        self.run_tool(self.root, "--week", "2025-01-01", "--metro", self.json, "--notes", self.md, fail=True)
+        self.assertFalse(self.md.exists())
+
+    def test_preflight_and_overwrite(self):
+        self.md.write_text("keep me", "utf8")
+        self.run_tool("--demo", "--card", self.svg, "--notes", self.md, fail=True)
+        self.assertFalse(self.svg.exists())
+        self.assertEqual(self.md.read_text("utf8"), "keep me")
+        self.run_tool("--demo", "--notes", self.svg, "--force", fail=True)
+        self.run_tool("--demo", "--offset", "+24:15", fail=True)
+        self.run_tool("--demo", "--notes", self.md, "--force")
+        self.assertNotIn("keep me", self.md.read_text("utf8"))
+
+
+if __name__ == "__main__":
+    unittest.main()
