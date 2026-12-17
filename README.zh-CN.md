@@ -2,7 +2,7 @@
 
 把多个本地 Git 仓库的记录整理成一张周卡和一份私用 Markdown 周报草稿。只需一个 Python 文件，无需装包、注册或调用模型。
 
-[下载 git_weekcard.py](https://github.com/ShindaiAlice/git-weekcard/releases/latest/download/git_weekcard.py) · [预览两种输出](https://shindaialice.github.io/git-weekcard/) · [English](README.md) · [MIT](LICENSE)
+[下载 git_weekcard.py](https://github.com/ShindaiAlice/git-weekcard/releases/latest/download/git_weekcard.py) · [预览两种输出](https://shindaialice.github.io/git-weekcard/) · [English](README.md) · [MIT](LICENSE) · [27 秒中文演示](https://github.com/ShindaiAlice/git-weekcard/releases/download/v0.1.0/git-weekcard-zh.mp4)
 
 [![虚构示例，一周 4 个项目，6 天有提交，共 47 次](examples/week.svg)](https://shindaialice.github.io/git-weekcard/)
 

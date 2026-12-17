@@ -2,7 +2,7 @@
 
 Turn a folder of Git repositories into a weekly SVG you can share and a separate Markdown draft for yourself. One Python file. No accounts, packages or model calls.
 
-[Download git_weekcard.py](https://github.com/ShindaiAlice/git-weekcard/releases/latest/download/git_weekcard.py) · [Preview both outputs](https://shindaialice.github.io/git-weekcard/) · [简体中文](README.zh-CN.md) · [MIT](LICENSE)
+[Download git_weekcard.py](https://github.com/ShindaiAlice/git-weekcard/releases/latest/download/git_weekcard.py) · [Preview both outputs](https://shindaialice.github.io/git-weekcard/) · [简体中文](README.zh-CN.md) · [MIT](LICENSE) · [27s demo · 中文](https://github.com/ShindaiAlice/git-weekcard/releases/download/v0.1.0/git-weekcard-zh.mp4)
 
 [![A fictional Git week with 47 commits in 4 projects across 6 days](examples/week.svg)](https://shindaialice.github.io/git-weekcard/)
 
