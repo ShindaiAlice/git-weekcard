@@ -24,6 +24,14 @@ Open `demo.svg` in a browser. Compare the template with the [Markdown draft](exa
 
 The card and JSON omit names, paths, emails, commit messages and hashes. Dates and patterns can still identify work. These counts describe Git history, not productivity.
 
+## Read your week day by day
+
+Group [private notes](examples/daily.zh-CN.md) by author date across repositories with `--notes daily.md --group-by day`. Active dates follow the card’s fixed offset, with commits ordered by author time. The default grouping is `project`. Use `--lang zh` for [a Chinese card](examples/week.zh-CN.svg) and Chinese report headings. Commit subjects stay in their original language.
+
+```sh
+python git_weekcard.py --demo --lang zh --group-by day --notes daily.md --card zh.svg
+```
+
 ## Use local repositories
 
 Pass one working tree or a parent directory. Git must be available on your PATH. Run in a folder where you want the files written.
@@ -41,6 +49,10 @@ python git_weekcard.py ~/code --email me@example.org --email work@example.org --
 - With no output options you get `week.svg`. Otherwise only requested files are written. Use existing directories and the indicated extensions. Existing files require `--force`. Keep private drafts out of version control.
 
 ## Make a year map
+
+Run `python git_weekcard.py --demo --metro-link` to print [an interactive map link](https://shindaialice.github.io/GitMetro/#map=1.2025.night.3.12-15-21-0-32-17-0-15-36-19-41-21.0-0-12-11-8-20-18-7-0-18-24-7.6-13-0-0-11-12-7-9-0-4-11-3.0-0-0-5-4-0-6-2-8-5-7-0). The script builds the link locally without opening a browser or uploading data. With only `--metro-link` it writes no files. When combined with file outputs it prints only the link to stdout.
+
+Anyone with the link can read the year, monthly counts for up to five routes, display options and data flags. Keep this in mind when sharing terminal logs or clipboard contents.
 
 Create `year.json` with `--metro`, open [GitMetro](https://shindaialice.github.io/GitMetro/) and choose **Open local data**. Files are read in your browser. To work entirely offline, [download GitMetro](https://github.com/ShindaiAlice/GitMetro/releases/latest/download/GitMetro-offline.zip), extract it and open `index.html`.
 

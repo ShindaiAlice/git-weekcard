@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 508" width="960" height="508" role="img" aria-labelledby="title desc">
+<title id="title">示例 · Git 周卡 · 2025-11-03 至 2025-11-09 UTC</title>
+<desc id="desc">4 个项目，共 47 次提交。周一 7, 周二 10, 周三 8, 周四 6, 周五 13, 周六 3, 周日 0。</desc>
+<rect x="1" y="1" width="958" height="506" rx="29" fill="#fbfaf6" stroke="#dedfdc" stroke-width="2"/>
+<g font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">
+<rect x="38" y="28" width="42" height="42" rx="12" fill="#1b253e"/>
+<rect x="47" y="48" width="6" height="13" rx="3" fill="#a89aff"/>
+<rect x="56" y="37" width="6" height="24" rx="3" fill="#54d8b8"/>
+<rect x="65" y="43" width="6" height="18" rx="3" fill="#ffa17e"/>
+<text x="94" y="58" fill="#1b253e" font-size="26" font-weight="750" text-anchor="start">Git Weekcard</text>
+<rect x="274" y="34" width="74" height="29" rx="14" fill="#eae6fd"/>
+<text x="311" y="54" fill="#6853e9" font-size="14" font-weight="700" text-anchor="middle">示例</text>
+<text x="920" y="56" fill="#59657a" font-size="19" font-weight="500" text-anchor="end">2025-11-03  –  2025-11-09   UTC</text>
+<rect x="40" y="96" width="880" height="2" rx="1" fill="#e3e5e4"/>
+<rect x="40" y="408" width="880" height="2" rx="1" fill="#e3e5e4"/>
+<text x="38" y="231" fill="#1b253e" font-size="114" font-weight="750" text-anchor="start">47</text>
+<text x="43" y="269" fill="#59657a" font-size="27" font-weight="600" text-anchor="start">次提交</text>
+<text x="44" y="327" fill="#1b253e" font-size="21" font-weight="600" text-anchor="start">6  个活跃日</text>
+<text x="44" y="365" fill="#1b253e" font-size="21" font-weight="600" text-anchor="start">4  个项目</text>
+<rect x="280" y="160" width="62" height="188" rx="11" fill="#edeef0"/>
+<rect x="280" y="297" width="62" height="51" rx="10" fill="#6853e9"/>
+<rect x="280" y="267" width="62" height="28" rx="10" fill="#21b695"/>
+<rect x="280" y="249" width="62" height="16" rx="8" fill="#ff845b"/>
+<text x="311" y="233" fill="#1b253e" font-size="19" font-weight="700" text-anchor="middle">7</text>
+<text x="311" y="381" fill="#59657a" font-size="17" font-weight="600" text-anchor="middle">周一</text>
+<rect x="374" y="160" width="62" height="188" rx="11" fill="#edeef0"/>
+<rect x="374" y="320" width="62" height="28" rx="10" fill="#6853e9"/>
+<rect x="374" y="253" width="62" height="65" rx="10" fill="#21b695"/>
+<rect x="374" y="223" width="62" height="28" rx="10" fill="#ff845b"/>
+<rect x="374" y="205" width="62" height="16" rx="8" fill="#edb333"/>
+<text x="405" y="189" fill="#1b253e" font-size="19" font-weight="700" text-anchor="middle">10</text>
+<text x="405" y="381" fill="#59657a" font-size="17" font-weight="600" text-anchor="middle">周二</text>
+<rect x="468" y="160" width="62" height="188" rx="11" fill="#edeef0"/>
+<rect x="468" y="279" width="62" height="69" rx="10" fill="#6853e9"/>
+<rect x="468" y="234" width="62" height="43" rx="10" fill="#21b695"/>
+<text x="499" y="218" fill="#1b253e" font-size="19" font-weight="700" text-anchor="middle">8</text>
+<text x="499" y="381" fill="#59657a" font-size="17" font-weight="600" text-anchor="middle">周三</text>
+<rect x="562" y="160" width="62" height="188" rx="11" fill="#edeef0"/>
+<rect x="562" y="310" width="62" height="38" rx="10" fill="#6853e9"/>
+<rect x="562" y="280" width="62" height="28" rx="10" fill="#ff845b"/>
+<rect x="562" y="263" width="62" height="15" rx="7" fill="#edb333"/>
+<text x="593" y="247" fill="#1b253e" font-size="19" font-weight="700" text-anchor="middle">6</text>
+<text x="593" y="381" fill="#59657a" font-size="17" font-weight="600" text-anchor="middle">周四</text>
+<rect x="656" y="160" width="62" height="188" rx="11" fill="#edeef0"/>
+<rect x="656" y="268" width="62" height="80" rx="10" fill="#6853e9"/>
+<rect x="656" y="212" width="62" height="54" rx="10" fill="#21b695"/>
+<rect x="656" y="193" width="62" height="17" rx="8" fill="#ff845b"/>
+<rect x="656" y="162" width="62" height="29" rx="10" fill="#edb333"/>
+<text x="687" y="146" fill="#1b253e" font-size="19" font-weight="700" text-anchor="middle">13</text>
+<text x="687" y="381" fill="#59657a" font-size="17" font-weight="600" text-anchor="middle">周五</text>
+<rect x="750" y="160" width="62" height="188" rx="11" fill="#edeef0"/>
+<rect x="750" y="334" width="62" height="14" rx="7" fill="#6853e9"/>
+<rect x="750" y="307" width="62" height="25" rx="10" fill="#ff845b"/>
+<text x="781" y="291" fill="#1b253e" font-size="19" font-weight="700" text-anchor="middle">3</text>
+<text x="781" y="381" fill="#59657a" font-size="17" font-weight="600" text-anchor="middle">周六</text>
+<rect x="844" y="160" width="62" height="188" rx="11" fill="#edeef0"/>
+<text x="875" y="334" fill="#1b253e" font-size="19" font-weight="700" text-anchor="middle">0</text>
+<text x="875" y="381" fill="#59657a" font-size="17" font-weight="600" text-anchor="middle">周日</text>
+<rect x="40" y="451" width="15" height="15" rx="5" fill="#6853e9"/>
+<text x="63" y="465" fill="#59657a" font-size="16" font-weight="600" text-anchor="start">项目 01</text>
+<text x="156" y="465" fill="#1b253e" font-size="17" font-weight="700" text-anchor="start">21</text>
+<rect x="260" y="451" width="15" height="15" rx="5" fill="#21b695"/>
+<text x="283" y="465" fill="#59657a" font-size="16" font-weight="600" text-anchor="start">项目 02</text>
+<text x="376" y="465" fill="#1b253e" font-size="17" font-weight="700" text-anchor="start">14</text>
+<rect x="480" y="451" width="15" height="15" rx="5" fill="#ff845b"/>
+<text x="503" y="465" fill="#59657a" font-size="16" font-weight="600" text-anchor="start">项目 03</text>
+<text x="596" y="465" fill="#1b253e" font-size="17" font-weight="700" text-anchor="start">8</text>
+<rect x="700" y="451" width="15" height="15" rx="5" fill="#edb333"/>
+<text x="723" y="465" fill="#59657a" font-size="16" font-weight="600" text-anchor="start">项目 04</text>
+<text x="816" y="465" fill="#1b253e" font-size="17" font-weight="700" text-anchor="start">4</text>
+</g>
+</svg>

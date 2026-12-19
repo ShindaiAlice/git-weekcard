@@ -13,12 +13,13 @@ from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
-VERSION = "0.1.0"
+VERSION = "0.2.0"
 UTC = timezone.utc
 DAY = timedelta(days=1)
 DEMO = date(2025, 11, 3)
 COLORS = ("#6853e9", "#21b695", "#ff845b", "#edb333", "#8993aa")
 WEEKDAYS = ("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
+WEEKDAYS_ZH = tuple("周" + c for c in "一二三四五六日")
 
 
 @dataclass
@@ -26,7 +27,7 @@ class Activity:
     name: str
     days: list[int] = field(default_factory=lambda: [0] * 7)
     months: list[int] = field(default_factory=lambda: [0] * 12)
-    notes: list[tuple[int, str, str]] = field(default_factory=list)
+    notes: list[tuple[int, int, str, str]] = field(default_factory=list)
 
 
 def discover(root: Path):
@@ -104,7 +105,7 @@ def collect(root, monday, year, emails, all_authors, notes, metro, zone):
                 if 0 <= day < 7:
                     row.days[day] += 1
                     if notes:
-                        row.notes.append((stamp, sha[:10].decode(), subject[0].decode("utf-8", "replace")))
+                        row.notes.append((day, stamp, sha[:10].decode(), subject[0].decode("utf-8", "replace")))
             if process.wait():
                 raise ValueError(f"Git log failed in {repo}")
     if not rows:
@@ -130,7 +131,7 @@ def demo():
             for n in range(count):
                 key = i * 100 + d * 10 + n
                 title = titles[len(row.notes) % 3]
-                row.notes.append((d * 10 + n, f"{(key + 1) * 2654435761:010x}", f"{title} (#{key + 1})"))
+                row.notes.append((d, d * 10 + n, f"{(key + 1) * 2654435761:010x}", f"{title} (#{key + 1})"))
         rows.append(row)
     return rows
 
@@ -142,13 +143,19 @@ def alias(number):
 def snapshot(rows, year, sample):
     annual = sorted((r for r in rows if sum(r.months)), key=lambda r: -sum(r.months))
     if not annual:
-        raise ValueError(f"No matching commits in {year}. Omit --metro or check the year and author.")
+        raise ValueError(f"No matching commits in {year}. Check the year and author for your GitMetro output.")
     if any(max(r.months) > 1_000_000 for r in annual[:5]):
         raise ValueError("Monthly count exceeds GitMetro's limit.")
-    data = dict(version=1, user="local", year=year, partial=len(annual) > 5, demo=sample,
+    return dict(version=1, user="local", year=year, partial=len(annual) > 5, demo=sample,
                 lines=[dict(repo="local/" + alias(i), counts=row.months)
                        for i, row in enumerate(annual[:5], 1)])
-    return json.dumps(data, ensure_ascii=False, indent=2) + "\n"
+
+
+def metro_link(data):
+    """GitMetro link v1, using the night theme and animated trains."""
+    flags = 1 + 2 * data["demo"] + 4 * data["partial"]
+    routes = ("-".join(map(str, line["counts"])) for line in data["lines"])
+    return f"https://shindaialice.github.io/GitMetro/#map=1.{data['year']}.night.{flags}." + ".".join(routes)
 
 
 def literal(text):
@@ -157,40 +164,54 @@ def literal(text):
     return f"{fence} {text} {fence}"
 
 
-def markdown(rows, monday, sample, zone):
-    result = [f"# Git week · {monday} – {monday + 6 * DAY} {zone}", "",
+def markdown(rows, monday, sample, zone, zh=False, by_day=False):
+    heading = "Git 周报" if zh else "Git week"
+    result = [f"# {heading} · {monday} – {monday + 6 * DAY} {zone}", "",
+              "> 私用草稿，含项目目录名、提交标题和短哈希。" if zh else
               "> Private notes · Includes folder names, commit subjects and short IDs.", ""]
     if sample:
-        result.extend(["> Fictional demo data.", ""])
+        result.extend(["> 数据为虚构示例。" if zh else "> Fictional demo data.", ""])
     active = [r for r in rows if sum(r.days)]
     names = Counter(r.name for r in active)
+    groups = {}
+    weekdays = WEEKDAYS_ZH if zh else WEEKDAYS
     for i, row in enumerate(active, 1):
         name = literal(row.name) + (f" ({alias(i)})" if names[row.name] > 1 else "")
-        result.extend([f"## {name} · {sum(row.days)}", ""])
-        for _, sha, title in sorted(row.notes):
-            result.append(f"- {literal(title)} · `{sha}`")
+        for day, stamp, sha, title in row.notes:
+            key = (day, f"{monday + day * DAY} · {weekdays[day]}") if by_day else (i, name)
+            entry = (name + " · " if by_day else "") + f"{literal(title)} · `{sha}`"
+            groups.setdefault(key, []).append((stamp, sha, entry))
+    for (_, label), items in sorted(groups.items()):
+        result.extend([f"## {label} · {len(items)}", ""])
+        result.extend("- " + entry for _, _, entry in sorted(items))
         result.append("")
     if not active:
-        result.append("No matching commits this week.")
+        result.append("本周没有匹配的提交。" if zh else "No matching commits this week.")
     return "\n".join(result).rstrip() + "\n"
 
-def card(rows, monday, sample, zone):
+
+def card(rows, monday, sample, zone, zh=False):
     """Draw only counts, dates and rank labels. No Git strings enter this function's output."""
     active = [r.days for r in rows if sum(r.days)]
     groups = active[:4]
-    labels = [alias(i + 1) for i in range(len(groups))]
+    labels = [f"项目 {i + 1:02}" if zh else alias(i + 1) for i in range(len(groups))]
     if len(active) > 4:
         groups.append(list(map(sum, zip(*active[4:]))))
-        labels.append("others")
+        labels.append("其他" if zh else "others")
     days = list(map(sum, zip(*active))) if active else [0] * 7
     total, high = sum(days), max(days) or 1
     title = ("Demo · " if sample else "") + f"Git Weekcard · {monday} to {monday + 6 * DAY} {zone}"
-    details = ", ".join(f"{d} {v}" for d, v in zip(WEEKDAYS, days))
+    weekdays = WEEKDAYS_ZH if zh else WEEKDAYS
+    details = ", ".join(f"{d} {v}" for d, v in zip(weekdays, days))
+    desc = f"{total} commits across {len(active)} projects. {details}."
+    if zh:
+        title = ("示例 · " if sample else "") + f"Git 周卡 · {monday} 至 {monday + 6 * DAY} {zone}"
+        desc = f"{len(active)} 个项目，共 {total} 次提交。{details}。"
     ink, muted = "#1b253e", "#59657a"
     svg = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 508" width="960" height="508" '
            'role="img" aria-labelledby="title desc">',
            f'<title id="title">{title}</title>',
-           f'<desc id="desc">{total} commits across {len(active)} projects. {details}.</desc>',
+           f'<desc id="desc">{desc}</desc>',
            '<rect x="1" y="1" width="958" height="506" rx="29" fill="#fbfaf6" stroke="#dedfdc" stroke-width="2"/>',
            '<g font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">']
 
@@ -207,14 +228,15 @@ def card(rows, monday, sample, zone):
     text(94, 58, "Git Weekcard", 26, weight=750)
     if sample:
         rect(274, 34, 74, 29, 14, "#eae6fd")
-        text(311, 54, "DEMO", 14, COLORS[0], 700, "middle")
+        text(311, 54, "示例" if zh else "DEMO", 14, COLORS[0], 700, "middle")
     text(920, 56, f"{monday}  –  {monday + 6 * DAY}   {zone}", 19, muted, 500, "end")
     rect(40, 96, 880, 2, 1, "#e3e5e4")
     rect(40, 408, 880, 2, 1, "#e3e5e4")
     text(38, 231, f"{total:,}", min(114, 346 // len(f"{total:,}")), weight=750)
-    text(43, 269, "commit" if total == 1 else "commits", 27, muted)
-    for y, count, noun in [(327, sum(map(bool, days)), "active day"), (365, len(active), "project")]:
-        text(44, y, f"{count}  {noun}{'' if count == 1 else 's'}", 21)
+    text(43, 269, "次提交" if zh else ("commit" if total == 1 else "commits"), 27, muted)
+    for y, count, noun, unit in [(327, sum(map(bool, days)), "active day", "个活跃日"),
+                                 (365, len(active), "project", "个项目")]:
+        text(44, y, f"{count}  {unit}" if zh else f"{count}  {noun}{'' if count == 1 else 's'}", 21)
     for d, value in enumerate(days):
         x = 311 + d * 94
         rect(x - 31, 160, 62, 188, 11, "#edeef0")
@@ -230,18 +252,18 @@ def card(rows, monday, sample, zone):
             rect(x - 31, y, 62, size, min(10, size // 2), color)
             y -= 2
         text(x, 334 - height, f"{value:,}", 19 if value < 10000 else 13, ink, 700, "middle")
-        text(x, 381, WEEKDAYS[d], 17, muted, 600, "middle")
+        text(x, 381, weekdays[d], 17, muted, 600, "middle")
     for i, group in enumerate(groups):
         x = 40 + 880 // max(len(groups), 3) * i
         rect(x, 451, 15, 15, 5, COLORS[i])
         text(x + 23, 465, labels[i], 16, muted)
         text(x + 116, 465, f"{sum(group):,}", 17 if sum(group) < 10000 else 12, weight=700)
     if not active:
-        text(40, 465, "No matching commits this week", 18, muted)
+        text(40, 465, "本周没有匹配的提交" if zh else "No matching commits this week", 18, muted)
     return "\n".join(svg + ["</g>", "</svg>", ""])
 
 
-def export(outputs, force):
+def export(outputs, force, quiet=False):
     paths = set()
     for path, (suffix, _) in outputs:
         if path.suffix.casefold() != suffix or not path.parent.is_dir():
@@ -254,7 +276,8 @@ def export(outputs, force):
     for path, (_, content) in outputs:
         with path.open("w" if force else "x", encoding="utf-8", newline="\n") as file:
             file.write(content)
-        print(f"Wrote {path}")
+        if not quiet:
+            print(f"Wrote {path}")
 
 
 def main(argv=None):
@@ -262,7 +285,7 @@ def main(argv=None):
     p.add_argument("--version", action="version", version="git-weekcard " + VERSION)
     p.add_argument("root", nargs="?", type=Path, help="working tree or parent folder (default: .)")
     dates = p.add_mutually_exclusive_group()
-    dates.add_argument("--week", type=date.fromisoformat, metavar="YYYY-MM-DD", help="any date in the week (UTC)")
+    dates.add_argument("--week", type=date.fromisoformat, metavar="YYYY-MM-DD", help="any date in the selected week")
     dates.add_argument("--last-week", action="store_true", help="previous complete Monday–Sunday week")
     dates.add_argument("--demo", action="store_true", help="use fictional data, without reading Git")
     p.add_argument("--offset", type=offset, default=UTC, metavar="+HH:MM", help="fixed offset for the week (default: UTC)")
@@ -272,32 +295,44 @@ def main(argv=None):
     p.add_argument("--card", type=Path, metavar="FILE.svg", help="share card (week.svg if no outputs specified)")
     p.add_argument("--notes", type=Path, metavar="FILE.md", help="private Markdown with commit subjects and IDs")
     p.add_argument("--metro", type=Path, metavar="FILE.json", help="GitMetro counts for the selected calendar year")
+    p.add_argument("--metro-link", action="store_true", help="print a GitMetro link containing monthly counts, no names")
+    p.add_argument("--lang", choices=["en", "zh"], default="en", help="card and notes language (default: en)")
+    p.add_argument("--group-by", choices=["project", "day"], default="project", help="group private notes (default: project)")
     p.add_argument("--force", action="store_true", help="replace existing output files")
     args = p.parse_args(argv)
     if args.demo and (args.root or args.email or args.all_authors):
         p.error("--demo uses fictional data only. Omit directories and author filters.")
-    if not (args.notes or args.metro or args.card):
+    if args.group_by == "day" and not args.notes:
+        p.error("--group-by day requires --notes FILE.md")
+    annual = bool(args.metro or args.metro_link)
+    zh = args.lang == "zh"
+    if not (args.notes or annual or args.card):
         args.card = Path("week.svg")
     selected = DEMO if args.demo else args.week or datetime.now(args.offset).date() - 7 * DAY * args.last_week
     if not 1970 <= selected.year <= 9998:
         p.error("Choose a year from 1970 to 9998.")
-    if args.metro and not 2008 <= selected.year <= datetime.now(UTC).year:
+    if annual and not 2008 <= selected.year <= datetime.now(UTC).year:
         p.error("GitMetro supports years from 2008 through the current UTC year.")
     monday = selected - selected.weekday() * DAY
     try:
         rows = demo() if args.demo else collect(args.root or Path("."), monday, selected.year,
-                                                args.email, args.all_authors, args.notes, args.metro, args.offset)
+                                                args.email, args.all_authors, args.notes, annual, args.offset)
         rows.sort(key=lambda r: -sum(r.days))
         if not sum(sum(r.days) for r in rows) and (args.card or args.notes):
             print("No matches this week. Check --week and --email.", file=sys.stderr)
         outputs = []
         if args.card:
-            outputs.append((args.card, (".svg", card(rows, monday, args.demo, args.offset))))
+            outputs.append((args.card, (".svg", card(rows, monday, args.demo, args.offset, zh))))
         if args.notes:
-            outputs.append((args.notes, (".md", markdown(rows, monday, args.demo, args.offset))))
+            notes = markdown(rows, monday, args.demo, args.offset, zh, args.group_by == "day")
+            outputs.append((args.notes, (".md", notes)))
+        if annual:
+            data = snapshot(rows, selected.year, args.demo)
         if args.metro:
-            outputs.append((args.metro, (".json", snapshot(rows, selected.year, args.demo))))
-        export(outputs, args.force)
+            outputs.append((args.metro, (".json", json.dumps(data, indent=2) + "\n")))
+        export(outputs, args.force, quiet=args.metro_link)
+        if args.metro_link:
+            print(metro_link(data))
     except (OSError, ValueError, sp.CalledProcessError) as error:
         p.error(str(error))
 

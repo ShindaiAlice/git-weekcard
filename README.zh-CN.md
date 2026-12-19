@@ -2,34 +2,38 @@
 
 把多个本地 Git 仓库的记录整理成一张周卡和一份私用 Markdown 周报草稿。只需一个 Python 文件，无需装包、注册或调用模型。
 
-[下载 git_weekcard.py](https://github.com/ShindaiAlice/git-weekcard/releases/latest/download/git_weekcard.py) · [预览两种输出](https://shindaialice.github.io/git-weekcard/) · [English](README.md) · [MIT](LICENSE) · [27 秒中文演示](https://github.com/ShindaiAlice/git-weekcard/releases/download/v0.1.0/git-weekcard-zh.mp4)
+[下载 git_weekcard.py](https://github.com/ShindaiAlice/git-weekcard/releases/latest/download/git_weekcard.py) · [预览两种输出](https://shindaialice.github.io/git-weekcard/zh.html) · [English](README.md) · [MIT](LICENSE) · [27 秒中文演示](https://github.com/ShindaiAlice/git-weekcard/releases/download/v0.1.0/git-weekcard-zh.mp4)
 
-[![虚构示例，一周 4 个项目，6 天有提交，共 47 次](examples/week.svg)](https://shindaialice.github.io/git-weekcard/)
+[![虚构示例，一周 4 个项目，6 天有提交，共 47 次](examples/week.zh-CN.svg)](https://shindaialice.github.io/git-weekcard/zh.html)
 
 ## 先试一遍
 
 下载[脚本](git_weekcard.py)，在脚本所在目录打开终端，使用 Python 3.10 或更新版本。Windows 安装了 Python 启动器时也可以用 `py`。
 
 ```sh
-python git_weekcard.py --demo --card demo.svg --notes demo.md --metro demo.json
+python git_weekcard.py --demo --lang zh --card demo.svg --notes demo.md --group-by day --metro demo.json
 ```
 
-用浏览器打开 `demo.svg`，再看 [Markdown 草稿](examples/weekly.md)。演示使用虚构数据，不依赖 Git。
+用浏览器打开 `demo.svg`，再看 [Markdown 草稿](examples/daily.zh-CN.md)。演示使用虚构数据，不依赖 Git。
 
 | 输出 | 包含的内容 |
 | --- | --- |
-| [`--card week.svg`](examples/week.svg) | 日期、时区、每日计数和项目代号。按周提交量给前四个项目分色，其余合并。 |
-| [`--notes private.md`](examples/weekly.md) | **仅供私用**。按项目整理的目录名、提交标题和短哈希。对外发送前请编辑。 |
+| [`--card week.svg`](examples/week.zh-CN.svg) | 日期、时区、每日计数和项目代号。按周提交量给前四个项目分色，其余合并。 |
+| [`--notes private.md`](examples/daily.zh-CN.md) | **仅供私用**。按项目或日期整理的目录名、提交标题和短哈希。对外发送前请编辑。 |
 | [`--metro year.json`](examples/metro.json) | 该年提交最多的五个项目的编号和月度计数。[直接预览这份年度地图](https://shindaialice.github.io/GitMetro/?example=weekcard)。 |
 
 周卡和 JSON 省略真实名称、路径、邮箱、提交内容和哈希。日期和活动规律仍有可能被认出。提交次数不能衡量工作质量。
+
+## 按天回顾
+
+默认按项目分组并使用英文。`--lang zh` 将周卡和笔记的标题、星期及统计说明切换成中文，原始提交标题保持不变。`--group-by day` 需要同时指定 `--notes`，按作者时间把不同仓库的提交合并到同一天，跳过没有匹配记录的日期。周卡和笔记使用相同的时区偏移。
 
 ## 统计自己的仓库
 
 安装 Git，确保终端能运行 `git`。在想保存输出的目录执行，路径换成仓库或它们共同的上级目录。
 
 ```powershell
-python git_weekcard.py "D:\projects" --last-week --offset +08:00 --card week.svg --notes private.md
+python git_weekcard.py "D:\projects" --last-week --offset +08:00 --lang zh --card week.svg --notes private.md --group-by day
 python git_weekcard.py "D:\projects" --week 2025-11-05 --card november.svg
 python git_weekcard.py "D:\projects" --email me@example.org --email work@example.org --metro year.json
 ```
@@ -41,6 +45,12 @@ python git_weekcard.py "D:\projects" --email me@example.org --email work@example
 - 未指定输出时只生成 `week.svg`。指定后只写对应文件，要求目录已存在、扩展名匹配。已有文件需要明确加 `--force`。请将私用草稿保存在版本控制之外。
 
 ## 画年度地铁图
+
+用 `--metro-link` 在终端直接输出[交互地图链接](https://shindaialice.github.io/GitMetro/#map=1.2025.night.3.12-15-21-0-32-17-0-15-36-19-41-21.0-0-12-11-8-20-18-7-0-18-24-7.6-13-0-0-11-12-7-9-0-4-11-3.0-0-0-5-4-0-6-2-8-5-7-0)。单独指定它时不写文件，也不会打开浏览器或上传数据。与其他输出一起使用时，标准输出只打印链接，便于复制。拿到链接的人可以看到年份、最多五条线路的每月计数、展示设置和数据标记。命令日志或剪贴板里也可能保留链接，请先确认这些信息可以分享。
+
+```sh
+python git_weekcard.py --demo --metro-link
+```
 
 用 `--metro` 生成 `year.json`，打开 [GitMetro](https://shindaialice.github.io/GitMetro/)，点「导入本地数据」。文件在浏览器内读取。也可以[下载 GitMetro](https://github.com/ShindaiAlice/GitMetro/releases/latest/download/GitMetro-offline.zip)，解压后直接打开 `index.html` 离线使用。
 

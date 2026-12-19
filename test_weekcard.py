@@ -34,6 +34,7 @@ class WeekcardTest(unittest.TestCase):
                       cwd=self.work, env=self.env, capture_output=True, encoding="utf-8", timeout=20)
         self.assertEqual(proc.returncode, 2 if fail else 0, proc.stderr)
         self.assertNotIn("Traceback", proc.stderr)
+        self.stdout = proc.stdout
         return proc.stderr
 
     def git(self, repo, *params, **extra):
@@ -150,6 +151,57 @@ class WeekcardTest(unittest.TestCase):
         self.assertIn("No matching commits", self.svg.read_text("utf8"))
         self.run_tool(self.root, "--week", "2025-01-01", "--metro", self.json, "--notes", self.md, fail=True)
         self.assertFalse(self.md.exists())
+
+    def test_chinese_daily_report_matches_demo_and_link_is_the_only_stdout(self):
+        self.env["PATH"] = str(self.root)
+        self.run_tool("--demo", "--lang", "zh", "--group-by", "day", "--card", self.svg,
+                      "--notes", self.md, "--metro-link", "--metro", self.json)
+        for path, fixture in [(self.svg, "week.zh-CN.svg"), (self.md, "daily.zh-CN.md")]:
+            self.assertEqual(path.read_text("utf8"), (HERE / "examples" / fixture).read_text("utf8"))
+        self.assertEqual(len(self.stdout.splitlines()), 1)
+        self.assertTrue(self.stdout.startswith("https://shindaialice.github.io/GitMetro/#map=1.2025.night.3."))
+        counts = [list(map(int, line.split("-"))) for line in self.stdout.strip().split(".night.3.")[1].split(".")]
+        self.assertEqual(counts, [line["counts"] for line in json.loads(self.json.read_text("utf8"))["lines"]])
+        self.assertIn("周五 13", ET.parse(self.svg).findtext("{http://www.w3.org/2000/svg}desc"))
+        self.assertIn("## 2025-11-07 · 周五 · 13", self.md.read_text("utf8"))
+
+    def test_local_midnight_and_year_boundary_in_daily_notes(self):
+        left, right = self.repo("front/app"), self.repo("other/app")
+        self.commit(left, "Before", "2024-12-31T15:59:59Z")
+        self.commit(left, "Later", "2024-12-31T16:10:00Z")
+        self.commit(right, "Midnight", "2024-12-31T16:00:00Z")
+        self.run_tool(self.root, "--week", "2025-01-01", "--offset", "+08:00",
+                      "--notes", self.md, "--group-by", "day", "--lang", "zh")
+        text = self.md.read_text("utf8")
+        self.assertIn("## 2024-12-31 · 周二 · 1", text)
+        self.assertIn("## 2025-01-01 · 周三 · 2", text)
+        self.assertTrue(text.index("Before") < text.index("Midnight") < text.index("Later"))
+        self.assertIn("project-01", text)
+        self.assertIn("project-02", text)
+        self.assertEqual(text.count("\n## "), 2)
+        self.assertNotIn(str(self.root), text)
+        self.assertFalse(self.svg.exists())
+
+    def test_metro_link_without_files_only_exposes_top_five_counts(self):
+        for i in range(6):
+            self.commit(self.repo(f"private-{i}"), f"internal task {i}")
+        self.run_tool(self.root, "--week", "2025-01-03", "--metro-link")
+        self.assertEqual(self.stdout.strip(), "https://shindaialice.github.io/GitMetro/#map=1.2025.night.5."
+                         + ".".join(["1-0-0-0-0-0-0-0-0-0-0-0"] * 5))
+        self.assertFalse(self.svg.exists())
+        self.assertEqual(list(self.work.iterdir()), [self.root])
+        self.run_tool(self.root, "--week", "2024-01-03", "--metro-link", fail=True)
+        self.assertEqual(self.stdout, "")
+
+    def test_daily_notes_need_explicit_destination_and_keep_subjects_quoted(self):
+        self.run_tool("--demo", "--group-by", "day", fail=True)
+        self.assertFalse(self.svg.exists())
+        self.commit(self.repo("private"), "`<unsafe>`")
+        self.run_tool(self.root, "--week", "2025-01-01", "--notes", self.md, "--group-by", "day")
+        self.assertIn("## 2025-01-01 · Wed · 1", self.md.read_text("utf8"))
+        self.assertIn("`` `<unsafe>` ``", self.md.read_text("utf8"))
+        self.run_tool("--demo", "--notes", self.md, "--metro-link", fail=True)
+        self.assertEqual(self.stdout, "")
 
     def test_preflight_and_overwrite(self):
         self.md.write_text("keep me", "utf8")
