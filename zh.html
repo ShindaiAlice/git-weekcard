@@ -9,58 +9,117 @@
 <meta property="og:title" content="Git Weekcard · 多个仓库，一张周卡">
 <meta property="og:description" content="用一个 Python 脚本，把本地多个仓库的提交整理成中文周卡和私用 Markdown 草稿，支持按天分组、生成年度地图链接。">
 <meta property="og:url" content="https://shindaialice.github.io/git-weekcard/zh.html">
-<meta property="og:image" content="https://shindaialice.github.io/git-weekcard/docs/share.jpg">
+<meta property="og:image" content="https://shindaialice.github.io/git-weekcard/docs/share-zh.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A sample weekly Git card showing four projects and 47 commits">
+<meta property="og:image:alt" content="书页插画和一张周卡示例，4 个项目共 47 次提交">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#f5f4ed">
+<meta name="theme-color" content="#fffaf4">
 <link rel="alternate" hreflang="en" href="https://shindaialice.github.io/git-weekcard/">
 <link rel="alternate" hreflang="zh-CN" href="https://shindaialice.github.io/git-weekcard/zh.html">
 <title>Git Weekcard · 多个仓库，一张周卡</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%231b253e'/%3E%3Cpath d='M11 29V17' stroke='%23a89aff' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M20 29V7' stroke='%2354d8b8' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M29 29V13' stroke='%23ffa17e' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="assets/mark.svg">
 <link rel="stylesheet" href="style.css">
+<script defer src="preview.js"></script>
 </head>
 <body>
-<header>
-<div class="brand"><svg aria-hidden="true" viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="#1b253e"/><g stroke-width="6" stroke-linecap="round"><path d="M11 29V17" stroke="#a89aff"/><path d="M20 29V7" stroke="#54d8b8"/><path d="M29 29V13" stroke="#ffa17e"/></g></svg>Git Weekcard</div>
-<nav class="links"><a lang="en" href="index.html">English</a><a href="https://github.com/ShindaiAlice/git-weekcard">GitHub ↗</a></nav>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6c-2-2-7-2-10-1v14c3-1 8-1 10 1 2-2 7-2 10-1V5c-3-1-8-1-10 1v14"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 12h18"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 15v4q0 2 2 2h14q2 0 2-2v-4"/></symbol>
+<symbol id="i-out" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 12h8M8 16h5"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M15 5c0-1.5-.5-2-2-2H5q-2 0-2 2v8q0 2 2 2"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 0C13.6 9 15 10 24 12c-9 1.4-10 3-12 12C10 15 9 14 0 12 9 10 10 9 12 0"/></symbol>
+<symbol id="i-bars" viewBox="0 0 24 24"><path d="M4 20V9m8 11V4m8 16v-7" stroke-width="3.4"/></symbol>
+<symbol id="i-rail" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="16" rx="4"/><path d="M5 11h14M12 3v8M8.5 14.5h.1m6.8 0h.1M8 18l-3 4m11-4 3 4"/></symbol>
+</svg>
+<header class="wrap">
+  <div class="brand"><img src="assets/mark.svg" width="42" height="42" alt="">Git Weekcard</div>
+  <nav>
+    <a href="index.html" lang="en"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>English</a>
+    <a class="github" href="https://github.com/ShindaiAlice/git-weekcard">GitHub <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a>
+  </nav>
 </header>
 <main>
-<section>
-<h1>多个代码仓库，<br><em>一张周卡。</em></h1>
-<p>用项目代号分享这一周的提交情况。真实项目名和提交标题单独放在私用草稿里，按日期或项目整理。</p>
-<div class="actions">
-<a href="https://github.com/ShindaiAlice/git-weekcard/releases/latest/download/git_weekcard.py">↓ 下载脚本</a>
-<a href="https://github.com/ShindaiAlice/git-weekcard/blob/main/README.zh-CN.md">使用说明</a>
-</div>
-<small>Python 3.10+ 和 Git · 本地运行 · MIT</small>
-</section>
-<section class="sample" aria-label="虚构数据预览">
-<input type="radio" id="share" name="output" checked>
-<input type="radio" id="notes" name="output">
-<div class="tabs"><label for="share">分享周卡</label><label for="notes">逐日草稿</label></div>
-<div class="share">
-<img class="paper" src="examples/week.zh-CN.svg" alt="周卡示例，4 个项目，6 个活跃日，47 次提交">
-<div class="legend"><span>仅展示代号、日期和计数</span><a href="examples/week.zh-CN.svg" download>下载 SVG ↓</a></div>
-</div>
-<div class="notes">
-<div class="paper" tabindex="0">
+  <section class="hero wrap">
+    <div class="intro">
+      <div class="rule" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg> <svg class="icon" aria-hidden="true"><use href="#i-star"/></svg> <svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></div>
+      <h1>多个代码仓库，<br><em>一张周卡。</em></h1>
+      <p>用一张周卡分享本周的提交情况。项目名和提交标题，单独留在自己的 Markdown 草稿里。</p>
+      <div class="actions">
+        <a class="primary" href="https://github.com/ShindaiAlice/git-weekcard/releases/latest/download/git_weekcard.py"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>下载脚本</a>
+        <a href="https://github.com/ShindaiAlice/git-weekcard/blob/main/README.zh-CN.md"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>使用说明</a>
+      </div>
+      <small>Python 3.10+ 和 Git · 本地运行 · MIT</small>
+    </div>
+    <div class="art" aria-hidden="true">
+      <img src="assets/storybook-1920.webp" srcset="assets/storybook-960.webp 960w, assets/storybook-1920.webp 1920w" sizes="(max-width: 700px) 100vw, (max-width: 1250px) 62vw, 800px" width="1920" height="1080" alt="" fetchpriority="high">
+      <svg class="icon" aria-hidden="true"><use href="#i-star"/></svg> <svg class="icon" aria-hidden="true"><use href="#i-star"/></svg> <svg class="icon" aria-hidden="true"><use href="#i-star"/></svg> <svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>
+    </div>
+  </section>
+  <section class="sample" aria-label="虚构数据预览">
+    <div class="wrap">
+      <input type="radio" id="share" name="output" checked>
+      <input type="radio" id="notes" name="output">
+      <input type="radio" id="year" name="output">
+      <div class="tabs">
+        <label for="share"><svg class="icon" aria-hidden="true"><use href="#i-bars"/></svg>分享周卡</label>
+        <label for="notes"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>私用草稿</label>
+        <label for="year"><svg class="icon" aria-hidden="true"><use href="#i-rail"/></svg>年度统计</label>
+      </div>
+      <div class="output share">
+    <div class="sheet"><img class="paper" data-classic="examples/week.zh-CN.svg" data-storybook="examples/storybook.zh-CN.svg" src="examples/storybook.zh-CN.svg" width="960" height="508" alt="周卡示例，4 个项目，6 个活跃日，47 次提交"></div>
+    <div class="explain">
+      <div class="chapter"><span>01</span> <svg class="icon" aria-hidden="true"><use href="#i-star"/></svg> 示例输出<label class="theme" hidden>配色 <select id="theme"><option value="storybook">书页</option><option value="classic">经典</option></select></label></div>
+      <h2>一周提交，按天分色</h2>
+      <p>一种颜色代表一个项目。周卡用代号、日期和数字展示提交情况，隐去项目名和提交内容。</p>
+      <div class="terminal">
+        <div class="command-head"><label>使用 <select aria-label="数据来源"><option value="demo">虚构示例</option><option value="local">当前目录</option></select></label>
+        <button class="copy" hidden><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span>复制</span></button></div>
+        <code data-local="python git_weekcard.py . --offset +08:00 --lang zh --theme storybook --card week.svg">python git_weekcard.py --demo --lang zh --theme storybook --card week.svg</code>
+      </div>
+      <a class="example" href="examples/storybook.zh-CN.svg" download><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>下载周卡示例</a>
+    </div>
+  </div>
+<div class="output notes">
+    <div class="sheet"><div class="paper notes-sheet" tabindex="0">
 <b>私用草稿 · 虚构示例节选</b>
 <strong>11 月 3 日 · 周一 · 7 次提交</strong>
 <code>orchard · Move filters into the toolbar (#1)</code>
 <code>paper-kite · Cache the font manifest (#101)</code>
 <strong>11 月 4 日 · 周二 · 10 次提交</strong>
 <code>orchard · Remember the active view (#11)</code>
-<code>paper-kite · Document print settings (#111)</code>
-</div>
-<div class="legend"><span>内含项目名、提交标题和短哈希</span><a href="examples/daily.zh-CN.md" download>下载 Markdown ↓</a></div>
-</div>
-</section>
+<code>paper-kite · Document print settings (#111)</code></div></div>
+    <div class="explain">
+      <div class="chapter"><span>02</span> <svg class="icon" aria-hidden="true"><use href="#i-star"/></svg> 示例输出</div>
+      <h2>给自己留一份底稿</h2>
+      <p>按天回顾每个项目的工作。草稿保留真实目录名、提交标题和短哈希，分享前请先编辑。</p>
+      <div class="terminal">
+        <div class="command-head"><label>使用 <select aria-label="数据来源"><option value="demo">虚构示例</option><option value="local">当前目录</option></select></label>
+        <button class="copy" hidden><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span>复制</span></button></div>
+        <code data-local="python git_weekcard.py . --offset +08:00 --lang zh --notes daily.md --group-by day">python git_weekcard.py --demo --lang zh --notes daily.md --group-by day</code>
+      </div>
+      <a class="example" href="examples/daily.zh-CN.md" download><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>下载草稿示例</a>
+    </div>
+  </div>
+<div class="output year">
+    <div class="sheet"><div class="paper year-sheet"><div><b>2025</b><span>467 次提交 · 4 个项目</span></div><ol aria-label="每月提交量"><li style="--bar:22%"><b>18</b><i></i><span>1月</span></li><li style="--bar:34%"><b>28</b><i></i><span>2月</span></li><li style="--bar:40%"><b>33</b><i></i><span>3月</span></li><li style="--bar:19%"><b>16</b><i></i><span>4月</span></li><li style="--bar:66%"><b>55</b><i></i><span>5月</span></li><li style="--bar:59%"><b>49</b><i></i><span>6月</span></li><li style="--bar:37%"><b>31</b><i></i><span>7月</span></li><li style="--bar:40%"><b>33</b><i></i><span>8月</span></li><li style="--bar:53%"><b>44</b><i></i><span>9月</span></li><li style="--bar:55%"><b>46</b><i></i><span>10月</span></li><li style="--bar:100%"><b>83</b><i></i><span>11月</span></li><li style="--bar:37%"><b>31</b><i></i><span>12月</span></li></ol></div></div>
+    <div class="explain">
+      <div class="chapter"><span>03</span> <svg class="icon" aria-hidden="true"><use href="#i-star"/></svg> 示例输出</div>
+      <h2>把一年的足迹连起来</h2>
+      <p>生成最多五个项目的 GitMetro 地图链接。收到链接的人可以查看年份和每月计数，真实名称不会写进链接。</p>
+      <div class="terminal">
+        <div class="command-head"><label>使用 <select aria-label="数据来源"><option value="demo">虚构示例</option><option value="local">当前目录</option></select></label>
+        <button class="copy" hidden><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span>复制</span></button></div>
+        <code data-local="python git_weekcard.py . --metro-link">python git_weekcard.py --demo --metro-link</code>
+      </div>
+      <a class="example" href="https://shindaialice.github.io/GitMetro/#map=1.2025.night.3.12-15-21-0-32-17-0-15-36-19-41-21.0-0-12-11-8-20-18-7-0-18-24-7.6-13-0-0-11-12-7-9-0-4-11-3.0-0-0-5-4-0-6-2-8-5-7-0"><svg class="icon" aria-hidden="true"><use href="#i-out"/></svg>打开 GitMetro 地图</a>
+    </div>
+  </div>
+    </div>
+  </section>
 </main>
-<footer>
-<code>python git_weekcard.py --demo --lang zh --notes demo.md --group-by day --card demo.svg</code>
-<a href="https://shindaialice.github.io/GitMetro/#map=1.2025.night.3.12-15-21-0-32-17-0-15-36-19-41-21.0-0-12-11-8-20-18-7-0-18-24-7.6-13-0-0-11-12-7-9-0-4-11-3.0-0-0-5-4-0-6-2-8-5-7-0">在 GitMetro 查看年度地图 ↗</a>
-</footer>
+<footer class="wrap"><span>Git Weekcard</span><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><a href="https://shindaialice.github.io/GitMetro/#map=1.2025.night.3.12-15-21-0-32-17-0-15-36-19-41-21.0-0-12-11-8-20-18-7-0-18-24-7.6-13-0-0-11-12-7-9-0-4-11-3.0-0-0-5-4-0-6-2-8-5-7-0">在 GitMetro 查看年度地图 <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a></footer>
 </body>
 </html>

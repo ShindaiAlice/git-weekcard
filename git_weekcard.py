@@ -13,7 +13,7 @@ from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
-VERSION = "0.2.0"
+VERSION = "0.3.0"
 UTC = timezone.utc
 DAY = timedelta(days=1)
 DEMO = date(2025, 11, 3)
@@ -190,7 +190,7 @@ def markdown(rows, monday, sample, zone, zh=False, by_day=False):
     return "\n".join(result).rstrip() + "\n"
 
 
-def card(rows, monday, sample, zone, zh=False):
+def card(rows, monday, sample, zone, zh=False, theme="classic"):
     """Draw only counts, dates and rank labels. No Git strings enter this function's output."""
     active = [r.days for r in rows if sum(r.days)]
     groups = active[:4]
@@ -207,12 +207,15 @@ def card(rows, monday, sample, zone, zh=False):
     if zh:
         title = ("示例 · " if sample else "") + f"Git 周卡 · {monday} 至 {monday + 6 * DAY} {zone}"
         desc = f"{len(active)} 个项目，共 {total} 次提交。{details}。"
-    ink, muted = "#1b253e", "#59657a"
+    story = theme == "storybook"
+    ink, muted = ("#41273a", "#725362") if story else ("#1b253e", "#59657a")
+    colors = ("#b3315d", "#e6a04e", "#589694", "#996aaa", "#516082") if story else COLORS
+    paper, edge, rule = ("#fffaf4", "#ebd4bd", "#eddbc6") if story else ("#fbfaf6", "#dedfdc", "#e3e5e4")
     svg = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 508" width="960" height="508" '
            'role="img" aria-labelledby="title desc">',
            f'<title id="title">{title}</title>',
            f'<desc id="desc">{desc}</desc>',
-           '<rect x="1" y="1" width="958" height="506" rx="29" fill="#fbfaf6" stroke="#dedfdc" stroke-width="2"/>',
+           f'<rect x="1" y="1" width="958" height="506" rx="29" fill="{paper}" stroke="{edge}" stroke-width="2"/>',
            '<g font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">']
 
     def text(x, y, content, size=18, color=ink, weight=600, anchor="start"):
@@ -222,16 +225,24 @@ def card(rows, monday, sample, zone, zh=False):
     def rect(x, y, w, h, radius, fill):
         svg.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{radius}" fill="{fill}"/>')
 
-    rect(38, 28, 42, 42, 12, ink)
-    for i, h in enumerate((13, 24, 18)):
-        rect(47 + i * 9, 61 - h, 6, h, 3, ("#a89aff", "#54d8b8", "#ffa17e")[i])
+    if story:
+        svg.append('<g transform="translate(35,24)" fill="#ae345a">'
+                   '<path d="M2 15q13-1 22 6 9-7 22-6v24q-13-1-22 4-9-5-22-4Z"/>'
+                   '<path d="M24 22Q16 15 6 13v21q11 2 18 7 7-5 18-7V13q-10 2-18 9Z" '
+                   'fill="#fff7e7" stroke="#ae345a" stroke-width="2"/>'
+                   '<path d="M23 22h2v18h-2ZM32 17v15l3-4 3 1V15Z"/>'
+                   '<path d="M24 1q1 8 9 9-8 1-9 9-1-8-9-9 8-1 9-9Z" fill="#e0a34c"/></g>')
+    else:
+        rect(38, 28, 42, 42, 12, ink)
+        for i, h in enumerate((13, 24, 18)):
+            rect(47 + i * 9, 61 - h, 6, h, 3, ("#a89aff", "#54d8b8", "#ffa17e")[i])
     text(94, 58, "Git Weekcard", 26, weight=750)
     if sample:
-        rect(274, 34, 74, 29, 14, "#eae6fd")
-        text(311, 54, "示例" if zh else "DEMO", 14, COLORS[0], 700, "middle")
+        rect(274, 34, 74, 29, 14, "#fbe4e8" if story else "#eae6fd")
+        text(311, 54, "示例" if zh else "DEMO", 14, colors[0], 700, "middle")
     text(920, 56, f"{monday}  –  {monday + 6 * DAY}   {zone}", 19, muted, 500, "end")
-    rect(40, 96, 880, 2, 1, "#e3e5e4")
-    rect(40, 408, 880, 2, 1, "#e3e5e4")
+    rect(40, 96, 880, 2, 1, rule)
+    rect(40, 408, 880, 2, 1, rule)
     text(38, 231, f"{total:,}", min(114, 346 // len(f"{total:,}")), weight=750)
     text(43, 269, "次提交" if zh else ("commit" if total == 1 else "commits"), 27, muted)
     for y, count, noun, unit in [(327, sum(map(bool, days)), "active day", "个活跃日"),
@@ -239,9 +250,9 @@ def card(rows, monday, sample, zone, zh=False):
         text(44, y, f"{count}  {unit}" if zh else f"{count}  {noun}{'' if count == 1 else 's'}", 21)
     for d, value in enumerate(days):
         x = 311 + d * 94
-        rect(x - 31, 160, 62, 188, 11, "#edeef0")
+        rect(x - 31, 160, 62, 188, 11, "#f5eae4" if story else "#edeef0")
         y = 348
-        segments = [(COLORS[i], g[d]) for i, g in enumerate(groups) if g[d]]
+        segments = [(colors[i], g[d]) for i, g in enumerate(groups) if g[d]]
         height = max(round(188 * value / high), len(segments) * 6)
         free = height - len(segments) * 6
         before = 0
@@ -255,7 +266,7 @@ def card(rows, monday, sample, zone, zh=False):
         text(x, 381, weekdays[d], 17, muted, 600, "middle")
     for i, group in enumerate(groups):
         x = 40 + 880 // max(len(groups), 3) * i
-        rect(x, 451, 15, 15, 5, COLORS[i])
+        rect(x, 451, 15, 15, 5, colors[i])
         text(x + 23, 465, labels[i], 16, muted)
         text(x + 116, 465, f"{sum(group):,}", 17 if sum(group) < 10000 else 12, weight=700)
     if not active:
@@ -293,6 +304,7 @@ def main(argv=None):
     authors.add_argument("--email", action="append", default=[], help="exact author email, repeatable")
     authors.add_argument("--all-authors", action="store_true", help="include everyone instead of Git user.email")
     p.add_argument("--card", type=Path, metavar="FILE.svg", help="share card (week.svg if no outputs specified)")
+    p.add_argument("--theme", choices=["classic", "storybook"], default="classic", help="color palette for the SVG card")
     p.add_argument("--notes", type=Path, metavar="FILE.md", help="private Markdown with commit subjects and IDs")
     p.add_argument("--metro", type=Path, metavar="FILE.json", help="GitMetro counts for the selected calendar year")
     p.add_argument("--metro-link", action="store_true", help="print a GitMetro link containing monthly counts, no names")
@@ -322,7 +334,7 @@ def main(argv=None):
             print("No matches this week. Check --week and --email.", file=sys.stderr)
         outputs = []
         if args.card:
-            outputs.append((args.card, (".svg", card(rows, monday, args.demo, args.offset, zh))))
+            outputs.append((args.card, (".svg", card(rows, monday, args.demo, args.offset, zh, args.theme))))
         if args.notes:
             notes = markdown(rows, monday, args.demo, args.offset, zh, args.group_by == "day")
             outputs.append((args.notes, (".md", notes)))

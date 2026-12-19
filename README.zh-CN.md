@@ -2,19 +2,23 @@
 
 把多个本地 Git 仓库的记录整理成一张周卡和一份私用 Markdown 周报草稿。只需一个 Python 文件，无需装包、注册或调用模型。
 
-[下载 git_weekcard.py](https://github.com/ShindaiAlice/git-weekcard/releases/latest/download/git_weekcard.py) · [预览两种输出](https://shindaialice.github.io/git-weekcard/zh.html) · [English](README.md) · [MIT](LICENSE) · [27 秒中文演示](https://github.com/ShindaiAlice/git-weekcard/releases/download/v0.1.0/git-weekcard-zh.mp4)
+[下载 git_weekcard.py](https://github.com/ShindaiAlice/git-weekcard/releases/latest/download/git_weekcard.py) · [交互预览](https://shindaialice.github.io/git-weekcard/zh.html) · [离线预览包](https://github.com/ShindaiAlice/git-weekcard/releases/latest/download/Git-Weekcard-offline.zip) · [English](README.md) · [代码许可 MIT](LICENSE) · [插画说明](docs/ARTWORK.md) · [27 秒中文演示](https://github.com/ShindaiAlice/git-weekcard/releases/download/v0.1.0/git-weekcard-zh.mp4)
 
-[![虚构示例，一周 4 个项目，6 天有提交，共 47 次](examples/week.zh-CN.svg)](https://shindaialice.github.io/git-weekcard/zh.html)
+[![Git Weekcard 书页配色示例，一周 4 个项目，6 天有提交，共 47 次](docs/share-zh.jpg)](https://shindaialice.github.io/git-weekcard/zh.html)
 
 ## 先试一遍
 
 下载[脚本](git_weekcard.py)，在脚本所在目录打开终端，使用 Python 3.10 或更新版本。Windows 安装了 Python 启动器时也可以用 `py`。
 
 ```sh
-python git_weekcard.py --demo --lang zh --card demo.svg --notes demo.md --group-by day --metro demo.json
+python git_weekcard.py --demo --lang zh --theme storybook --card demo.svg --notes demo.md --group-by day --metro demo.json
 ```
 
 用浏览器打开 `demo.svg`，再看 [Markdown 草稿](examples/daily.zh-CN.md)。演示使用虚构数据，不依赖 Git。
+
+在[预览页](https://shindaialice.github.io/git-weekcard/zh.html)切换「书页」和「经典」，可以下载对应的 SVG 示例。选择「当前目录」再复制命令，在自己的终端里运行。网页始终展示虚构数据，不会读取本地仓库。
+
+脚本默认使用[经典配色](examples/week.zh-CN.svg)。加上 `--theme storybook` 可生成[书页配色](examples/storybook.zh-CN.svg)，两种配色的统计规则一致。导出的 SVG 自带矢量图形和文字，无需加载网页插画。
 
 | 输出 | 包含的内容 |
 | --- | --- |
@@ -56,10 +60,15 @@ python git_weekcard.py --demo --metro-link
 
 跨年周按指定日期所在年份生成地图。`--last-week` 使用今天往前七天所在年份。年度图固定按 UTC 分月，项目编号与周卡分别按提交量排名。活跃项目超过五个时标为部分数据，全年没有匹配记录时不生成地图。
 
+## 离线预览
+
+解压[离线预览包](https://github.com/ShindaiAlice/git-weekcard/releases/latest/download/Git-Weekcard-offline.zip)，双击 `zh.html`。中英文页面、示例下载和脚本都可以断网使用。查看 GitHub 文档和在线年度地图需要联网。
+
 ## 验证
 
 ```sh
 python -m unittest -v
+python scripts/build_preview.py Git-Weekcard-offline.zip
 python git_weekcard.py --help
 ```
 

@@ -2,19 +2,23 @@
 
 Turn a folder of Git repositories into a weekly SVG you can share and a separate Markdown draft for yourself. One Python file. No accounts, packages or model calls.
 
-[Download git_weekcard.py](https://github.com/ShindaiAlice/git-weekcard/releases/latest/download/git_weekcard.py) · [Preview both outputs](https://shindaialice.github.io/git-weekcard/) · [简体中文](README.zh-CN.md) · [MIT](LICENSE) · [27s demo · 中文](https://github.com/ShindaiAlice/git-weekcard/releases/download/v0.1.0/git-weekcard-zh.mp4)
+[Download git_weekcard.py](https://github.com/ShindaiAlice/git-weekcard/releases/latest/download/git_weekcard.py) · [Interactive preview](https://shindaialice.github.io/git-weekcard/) · [Offline preview](https://github.com/ShindaiAlice/git-weekcard/releases/latest/download/Git-Weekcard-offline.zip) · [简体中文](README.zh-CN.md) · [MIT code](LICENSE) · [Artwork](docs/ARTWORK.md) · [27s demo · 中文](https://github.com/ShindaiAlice/git-weekcard/releases/download/v0.1.0/git-weekcard-zh.mp4)
 
-[![A fictional Git week with 47 commits in 4 projects across 6 days](examples/week.svg)](https://shindaialice.github.io/git-weekcard/)
+[![Git Weekcard with a sample of 47 commits in 4 projects across 6 days](docs/share.jpg)](https://shindaialice.github.io/git-weekcard/)
 
 ## Try it in 20 seconds
 
 Download [the script](git_weekcard.py) and open a terminal in that directory. Use Python 3.10 or later. On Windows, `py` also works if you have the Python launcher.
 
 ```sh
-python git_weekcard.py --demo --card demo.svg --notes demo.md --metro demo.json
+python git_weekcard.py --demo --theme storybook --card demo.svg --notes demo.md --metro demo.json
 ```
 
 Open `demo.svg` in a browser. Compare the template with the [Markdown draft](examples/weekly.md). The demo uses fictional projects and works without Git.
+
+In the [interactive preview](https://shindaialice.github.io/git-weekcard/), switch palettes to download each sample SVG. Select **Current directory** to copy a command to run in your terminal. The browser always displays fictional data and never reads your repositories.
+
+The CLI defaults to [Classic](examples/week.svg). Pass `--theme storybook` for [Storybook](examples/storybook.svg). Both use the same counts. The SVG is self-contained and includes only vector shapes and text.
 
 | Output | What it includes |
 | --- | --- |
@@ -58,10 +62,15 @@ Create `year.json` with `--metro`, open [GitMetro](https://shindaialice.github.i
 
 The year comes from the selected date, even if the week crosses New Year. For `--last-week` it comes from today minus seven days. The map always uses UTC calendar months. Weekly and yearly project numbers are ranked separately. More than five active projects mark the year as partial. A year with zero matches cannot make a map.
 
+## Offline preview
+
+Unzip the [offline preview](https://github.com/ShindaiAlice/git-weekcard/releases/latest/download/Git-Weekcard-offline.zip) and open `index.html`. Both languages, all sample downloads and the Python script are included. GitHub documentation and the hosted GitMetro map require a connection.
+
 ## Development
 
 ```sh
 python -m unittest -v
+python scripts/build_preview.py Git-Weekcard-offline.zip
 python git_weekcard.py --help
 ```
 

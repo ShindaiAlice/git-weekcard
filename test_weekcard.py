@@ -6,9 +6,12 @@ import sys
 import tempfile
 import unittest
 import xml.etree.ElementTree as ET
+from base64 import b64encode
 from pathlib import Path
+from zipfile import ZipFile
 
 import git_weekcard as tool
+from scripts.build_preview import build
 
 
 HERE = Path(__file__).resolve().parent
@@ -202,6 +205,31 @@ class WeekcardTest(unittest.TestCase):
         self.assertIn("`` `<unsafe>` ``", self.md.read_text("utf8"))
         self.run_tool("--demo", "--notes", self.md, "--metro-link", fail=True)
         self.assertEqual(self.stdout, "")
+
+    def test_storybook_palette_keeps_the_same_counts_and_has_no_external_resources(self):
+        for lang, suffix in [("en", ""), ("zh", ".zh-CN")]:
+            self.run_tool("--demo", "--lang", lang, "--theme", "storybook", "--card", self.svg, "--force")
+            themed = self.svg.read_text("utf8")
+            self.assertEqual(themed, (HERE / "examples" / f"storybook{suffix}.svg").read_text("utf8"))
+            original = ET.parse(HERE / "examples" / f"week{suffix}.svg").getroot()
+            self.assertEqual([s for s in ET.fromstring(themed).itertext() if s.strip()],
+                             [s for s in original.itertext() if s.strip()])
+            self.assertNotIn("href=", themed)
+            self.assertNotIn("orchard", themed)
+        self.run_tool("--theme", "bad", "--demo", fail=True)
+
+    def test_offline_preview_bundles_the_published_script_and_localized_downloads(self):
+        target = self.work / "preview.zip"
+        build(target)
+        with ZipFile(target) as archive:
+            script = archive.read("git_weekcard.py")
+            self.assertEqual(script, (HERE / "git_weekcard.py").read_bytes())
+            for page, suffix, note in [("index.html", "", "weekly.md"), ("zh.html", ".zh-CN", "daily.zh-CN.md")]:
+                html = archive.read(page)
+                self.assertIn(b64encode(script), html)
+                self.assertIn(b'src="data:image/webp;base64,', html)
+                for filename in (f"week{suffix}.svg", f"storybook{suffix}.svg", note):
+                    self.assertIn(b64encode((HERE / "examples" / filename).read_bytes()), html)
 
     def test_preflight_and_overwrite(self):
         self.md.write_text("keep me", "utf8")

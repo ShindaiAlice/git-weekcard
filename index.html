@@ -14,38 +14,76 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="A sample weekly Git card showing four projects and 47 commits">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#f5f4ed">
+<meta name="theme-color" content="#fffaf4">
 <link rel="alternate" hreflang="en" href="https://shindaialice.github.io/git-weekcard/">
 <link rel="alternate" hreflang="zh-CN" href="https://shindaialice.github.io/git-weekcard/zh.html">
 <title>Git Weekcard · Your week across repositories</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%231b253e'/%3E%3Cpath d='M11 29V17' stroke='%23a89aff' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M20 29V7' stroke='%2354d8b8' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M29 29V13' stroke='%23ffa17e' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="assets/mark.svg">
 <link rel="stylesheet" href="style.css">
+<script defer src="preview.js"></script>
 </head>
 <body>
-<header>
-<div class="brand"><svg aria-hidden="true" viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="#1b253e"/><g stroke-width="6" stroke-linecap="round"><path d="M11 29V17" stroke="#a89aff"/><path d="M20 29V7" stroke="#54d8b8"/><path d="M29 29V13" stroke="#ffa17e"/></g></svg>Git Weekcard</div>
-<nav class="links"><a lang="zh-CN" href="zh.html">中文</a><a href="https://github.com/ShindaiAlice/git-weekcard">GitHub ↗</a></nav>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6c-2-2-7-2-10-1v14c3-1 8-1 10 1 2-2 7-2 10-1V5c-3-1-8-1-10 1v14"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 12h18"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 15v4q0 2 2 2h14q2 0 2-2v-4"/></symbol>
+<symbol id="i-out" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 12h8M8 16h5"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M15 5c0-1.5-.5-2-2-2H5q-2 0-2 2v8q0 2 2 2"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 0C13.6 9 15 10 24 12c-9 1.4-10 3-12 12C10 15 9 14 0 12 9 10 10 9 12 0"/></symbol>
+<symbol id="i-bars" viewBox="0 0 24 24"><path d="M4 20V9m8 11V4m8 16v-7" stroke-width="3.4"/></symbol>
+<symbol id="i-rail" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="16" rx="4"/><path d="M5 11h14M12 3v8M8.5 14.5h.1m6.8 0h.1M8 18l-3 4m11-4 3 4"/></symbol>
+</svg>
+<header class="wrap">
+  <div class="brand"><img src="assets/mark.svg" width="42" height="42" alt="">Git Weekcard</div>
+  <nav>
+    <a href="zh.html" lang="zh-CN"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>中文</a>
+    <a class="github" href="https://github.com/ShindaiAlice/git-weekcard">GitHub <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a>
+  </nav>
 </header>
 <main>
-<section>
-<h1>Your week<br> across <em>repos.</em></h1>
-<p>Turn local Git history into a weekly card with project aliases. Keep the commit titles in a separate Markdown draft for yourself.</p>
-<div class="actions">
-<a href="https://github.com/ShindaiAlice/git-weekcard/releases/latest/download/git_weekcard.py">↓ Download .py</a>
-<a href="https://github.com/ShindaiAlice/git-weekcard#use-local-repositories">How to use it</a>
-</div>
-<small>Python 3.10+ and Git · Runs locally · MIT</small>
-</section>
-<section class="sample" aria-label="Fictional output previews">
-<input type="radio" id="share" name="output" checked>
-<input type="radio" id="notes" name="output">
-<div class="tabs"><label for="share">Share card</label><label for="notes">Private notes</label></div>
-<div class="share">
-<img class="paper" src="examples/week.svg" alt="A sample week with 47 commits across four projects and six active days">
-<div class="legend"><span>Dates and counts only</span><a href="examples/week.svg" download>Download SVG ↓</a></div>
-</div>
-<div class="notes">
-<div class="paper" tabindex="0">
+  <section class="hero wrap">
+    <div class="intro">
+      <div class="rule" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg> <svg class="icon" aria-hidden="true"><use href="#i-star"/></svg> <svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></div>
+      <h1>Many repositories.<br><em>One week.</em></h1>
+      <p>Turn local Git history into a weekly card you can share. Keep the details in a private Markdown draft.</p>
+      <div class="actions">
+        <a class="primary" href="https://github.com/ShindaiAlice/git-weekcard/releases/latest/download/git_weekcard.py"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Download .py</a>
+        <a href="https://github.com/ShindaiAlice/git-weekcard#use-local-repositories"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>Read the guide</a>
+      </div>
+      <small>Python 3.10+ and Git · Runs locally · MIT</small>
+    </div>
+    <div class="art" aria-hidden="true">
+      <img src="assets/storybook-1920.webp" srcset="assets/storybook-960.webp 960w, assets/storybook-1920.webp 1920w" sizes="(max-width: 700px) 100vw, (max-width: 1250px) 62vw, 800px" width="1920" height="1080" alt="" fetchpriority="high">
+      <svg class="icon" aria-hidden="true"><use href="#i-star"/></svg> <svg class="icon" aria-hidden="true"><use href="#i-star"/></svg> <svg class="icon" aria-hidden="true"><use href="#i-star"/></svg> <svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>
+    </div>
+  </section>
+  <section class="sample" aria-label="Fictional output previews">
+    <div class="wrap">
+      <input type="radio" id="share" name="output" checked>
+      <input type="radio" id="notes" name="output">
+      <input type="radio" id="year" name="output">
+      <div class="tabs">
+        <label for="share"><svg class="icon" aria-hidden="true"><use href="#i-bars"/></svg>Share card</label>
+        <label for="notes"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>Private notes</label>
+        <label for="year"><svg class="icon" aria-hidden="true"><use href="#i-rail"/></svg>Year in Git</label>
+      </div>
+      <div class="output share">
+    <div class="sheet"><img class="paper" data-classic="examples/week.svg" data-storybook="examples/storybook.svg" src="examples/storybook.svg" width="960" height="508" alt="Weekly sample with 47 commits across 4 projects in 6 days"></div>
+    <div class="explain">
+      <div class="chapter"><span>01</span> <svg class="icon" aria-hidden="true"><use href="#i-star"/></svg> SAMPLE OUTPUT<label class="theme" hidden>Palette <select id="theme"><option value="storybook">Storybook</option><option value="classic">Classic</option></select></label></div>
+      <h2>One week in color</h2>
+      <p>Each color represents a project. The card shows aliases, dates and counts while leaving commit titles out.</p>
+      <div class="terminal">
+        <div class="command-head"><label>Run with <select aria-label="Data source"><option value="demo">Demo data</option><option value="local">Current directory</option></select></label>
+        <button class="copy" hidden><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button></div>
+        <code data-local="python git_weekcard.py . --theme storybook --card week.svg">python git_weekcard.py --demo --theme storybook --card week.svg</code>
+      </div>
+      <a class="example" href="examples/storybook.svg" download><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Download sample SVG</a>
+    </div>
+  </div>
+<div class="output notes">
+    <div class="sheet"><div class="paper notes-sheet" tabindex="0">
 <b>PRIVATE · FICTIONAL EXCERPT</b>
 <strong>orchard · 21</strong>
 <code>– Move filters into the toolbar (#1)</code>
@@ -53,15 +91,36 @@
 <code>– Test keyboard navigation (#3)</code>
 <strong>paper-kite · 14</strong>
 <code>– Cache the font manifest (#101)</code>
-<code>– Fix page breaks (#102)</code>
-</div>
-<div class="legend"><span>Project names, titles and short IDs</span><a href="examples/weekly.md" download>Download Markdown ↓</a></div>
-</div>
-</section>
+<code>– Fix page breaks (#102)</code></div></div>
+    <div class="explain">
+      <div class="chapter"><span>02</span> <svg class="icon" aria-hidden="true"><use href="#i-star"/></svg> SAMPLE OUTPUT</div>
+      <h2>The details stay with you</h2>
+      <p>Review the real folder names, subjects and short IDs by project. Edit this draft before you share it.</p>
+      <div class="terminal">
+        <div class="command-head"><label>Run with <select aria-label="Data source"><option value="demo">Demo data</option><option value="local">Current directory</option></select></label>
+        <button class="copy" hidden><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button></div>
+        <code data-local="python git_weekcard.py . --notes weekly.md">python git_weekcard.py --demo --notes weekly.md</code>
+      </div>
+      <a class="example" href="examples/weekly.md" download><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Download sample Markdown</a>
+    </div>
+  </div>
+<div class="output year">
+    <div class="sheet"><div class="paper year-sheet"><div><b>2025</b><span>467 commits · 4 projects</span></div><ol aria-label="Commits by month"><li style="--bar:22%"><b>18</b><i></i><span>Jan</span></li><li style="--bar:34%"><b>28</b><i></i><span>Feb</span></li><li style="--bar:40%"><b>33</b><i></i><span>Mar</span></li><li style="--bar:19%"><b>16</b><i></i><span>Apr</span></li><li style="--bar:66%"><b>55</b><i></i><span>May</span></li><li style="--bar:59%"><b>49</b><i></i><span>Jun</span></li><li style="--bar:37%"><b>31</b><i></i><span>Jul</span></li><li style="--bar:40%"><b>33</b><i></i><span>Aug</span></li><li style="--bar:53%"><b>44</b><i></i><span>Sep</span></li><li style="--bar:55%"><b>46</b><i></i><span>Oct</span></li><li style="--bar:100%"><b>83</b><i></i><span>Nov</span></li><li style="--bar:37%"><b>31</b><i></i><span>Dec</span></li></ol></div></div>
+    <div class="explain">
+      <div class="chapter"><span>03</span> <svg class="icon" aria-hidden="true"><use href="#i-star"/></svg> SAMPLE OUTPUT</div>
+      <h2>Follow the months</h2>
+      <p>Print a GitMetro link with up to five projects. Anyone with the link can see the year and monthly counts.</p>
+      <div class="terminal">
+        <div class="command-head"><label>Run with <select aria-label="Data source"><option value="demo">Demo data</option><option value="local">Current directory</option></select></label>
+        <button class="copy" hidden><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button></div>
+        <code data-local="python git_weekcard.py . --metro-link">python git_weekcard.py --demo --metro-link</code>
+      </div>
+      <a class="example" href="https://shindaialice.github.io/GitMetro/#map=1.2025.night.3.12-15-21-0-32-17-0-15-36-19-41-21.0-0-12-11-8-20-18-7-0-18-24-7.6-13-0-0-11-12-7-9-0-4-11-3.0-0-0-5-4-0-6-2-8-5-7-0"><svg class="icon" aria-hidden="true"><use href="#i-out"/></svg>Explore in GitMetro</a>
+    </div>
+  </div>
+    </div>
+  </section>
 </main>
-<footer>
-<code>python git_weekcard.py --demo --card demo.svg --notes demo.md</code>
-<a href="https://shindaialice.github.io/GitMetro/#map=1.2025.night.3.12-15-21-0-32-17-0-15-36-19-41-21.0-0-12-11-8-20-18-7-0-18-24-7.6-13-0-0-11-12-7-9-0-4-11-3.0-0-0-5-4-0-6-2-8-5-7-0">Explore the sample year in GitMetro ↗</a>
-</footer>
+<footer class="wrap"><span>Git Weekcard</span><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><a href="https://shindaialice.github.io/GitMetro/#map=1.2025.night.3.12-15-21-0-32-17-0-15-36-19-41-21.0-0-12-11-8-20-18-7-0-18-24-7.6-13-0-0-11-12-7-9-0-4-11-3.0-0-0-5-4-0-6-2-8-5-7-0">Explore the year in GitMetro <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a></footer>
 </body>
 </html>
