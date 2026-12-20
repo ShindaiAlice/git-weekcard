@@ -6,6 +6,7 @@ const card=document.querySelector('.share img')
 const example=document.querySelector('.share a.example')
 const render=()=>{
   card.src=card.dataset[palette.value]
+  palette.parentElement.dataset.theme=palette.value
   example.href=card.src
   example.download=(palette.value==='classic'?'week':'storybook')+(zh?'.zh-CN.svg':'.svg')
   for(const panel of terminals){
@@ -17,6 +18,7 @@ const render=()=>{
     code.replaceChildren()
     for(const word of command.split(' ')){
       const part=document.createElement('span')
+      if(word.startsWith('--'))part.className='flag'
       part.textContent=word
       if(code.childNodes.length)code.append(' ')
       code.append(part)
@@ -66,3 +68,35 @@ for(const panel of terminals){
   label.setAttribute('aria-live','polite')
 }
 render()
+
+// Keep the basic preview, downloads and radio tabs working without dialog support.
+const viewer=document.querySelector('dialog')
+if(typeof viewer?.showModal==='function'){
+  const viewport=viewer.querySelector('.viewport')
+  const zoom=viewer.querySelector('#enlarge')
+  const resize=large=>{
+    viewport.classList.toggle('large',large)
+    zoom.setAttribute('aria-pressed',String(large))
+    viewport.scrollTo(0,0)
+  }
+  for(const button of document.querySelectorAll('.zoom')){
+    button.hidden=false
+    button.onclick=()=>{
+      const panel=button.closest('.output')
+      const copy=panel.querySelector('.paper').cloneNode(true)
+      copy.removeAttribute('tabindex')
+      viewport.replaceChildren(copy)
+      viewer.querySelector('h2').textContent=panel.querySelector('h2').textContent
+      viewer.showModal()
+      resize(false)
+    }
+  }
+  zoom.onclick=()=>resize(!viewport.classList.contains('large'))
+  viewer.querySelector('#close').onclick=()=>viewer.close()
+  viewer.onclose=()=>viewport.replaceChildren()
+  viewer.onclick=event=>{
+    if(event.target!==viewer)return
+    const r=viewer.getBoundingClientRect()
+    if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)viewer.close()
+  }
+}

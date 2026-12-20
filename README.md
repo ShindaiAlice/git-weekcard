@@ -2,9 +2,9 @@
 
 Turn a folder of Git repositories into a weekly SVG you can share and a separate Markdown draft for yourself. One Python file. No accounts, packages or model calls.
 
-[Download git_weekcard.py](https://github.com/ShindaiAlice/git-weekcard/releases/latest/download/git_weekcard.py) · [Interactive preview](https://shindaialice.github.io/git-weekcard/) · [Offline preview](https://github.com/ShindaiAlice/git-weekcard/releases/latest/download/Git-Weekcard-offline.zip) · [简体中文](README.zh-CN.md) · [MIT code](LICENSE) · [Artwork](docs/ARTWORK.md) · [27s demo · 中文](https://github.com/ShindaiAlice/git-weekcard/releases/download/v0.1.0/git-weekcard-zh.mp4)
+[Download git_weekcard.py](https://github.com/ShindaiAlice/git-weekcard/releases/latest/download/git_weekcard.py) · [Interactive preview](https://shindaialice.github.io/git-weekcard/) · [Offline preview](https://github.com/ShindaiAlice/git-weekcard/releases/latest/download/Git-Weekcard-offline.zip) · [简体中文](README.zh-CN.md) · [MIT code](LICENSE) · [Artwork](docs/ARTWORK.md) · [27s demo · 中文](https://github.com/ShindaiAlice/git-weekcard/releases/download/v0.4.0/git-weekcard-zh.mp4)
 
-[![Git Weekcard with a sample of 47 commits in 4 projects across 6 days](docs/share.jpg)](https://shindaialice.github.io/git-weekcard/)
+[![Git Weekcard with a sample of 47 commits in 4 projects across 6 days](docs/preview.png)](https://shindaialice.github.io/git-weekcard/)
 
 ## Try it in 20 seconds
 
@@ -16,7 +16,9 @@ python git_weekcard.py --demo --theme storybook --card demo.svg --notes demo.md 
 
 Open `demo.svg` in a browser. Compare the template with the [Markdown draft](examples/weekly.md). The demo uses fictional projects and works without Git.
 
-In the [interactive preview](https://shindaialice.github.io/git-weekcard/), switch palettes to download each sample SVG. Select **Current directory** to copy a command to run in your terminal. The browser always displays fictional data and never reads your repositories.
+In the [interactive preview](https://shindaialice.github.io/git-weekcard/), choose **Share card**, **Private notes** or **Year in Git**. Select **View larger** to inspect the sample. Escape returns to the spread. Switching the card palette updates the SVG download and the command together.
+
+Select **Current directory** to copy a command to run in your terminal. The browser always displays fictional data and never reads your repositories.
 
 The CLI defaults to [Classic](examples/week.svg). Pass `--theme storybook` for [Storybook](examples/storybook.svg). Both use the same counts. The SVG is self-contained and includes only vector shapes and text.
 

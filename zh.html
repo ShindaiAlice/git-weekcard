@@ -25,6 +25,8 @@
 <body>
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6c-2-2-7-2-10-1v14c3-1 8-1 10 1 2-2 7-2 10-1V5c-3-1-8-1-10 1v14"/></symbol>
+<symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m16 16 6 6M7 10h6m-3-3v6"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
 <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 12h18"/></symbol>
 <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 15v4q0 2 2 2h14q2 0 2-2v-4"/></symbol>
 <symbol id="i-out" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
@@ -54,8 +56,20 @@
       <small>Python 3.10+ 和 Git · 本地运行 · MIT</small>
     </div>
     <div class="art" aria-hidden="true">
+      <svg class="aureole" viewBox="0 0 800 450" fill="none">
+        <g stroke="currentColor">
+          <path d="M134 311a267 267 0 0 1 534 0m-523 0a256 256 0 0 1 512 0"/>
+          <path d="M161 301a240 240 0 0 1 480 0" stroke-linecap="round" stroke-dasharray=".1 10" stroke-width="2.5"/>
+          <path d="M91 63v92m0 22v38m607-147v91m0 21v83m-528-82v72m480-72v52"/>
+          <path d="M41 311Q228 527 752 255M36 294Q240 520 771 241" opacity=".7"/>
+          <circle cx="91" cy="217" r="3"/><circle cx="698" cy="265" r="3"/>
+        </g>
+        <use href="#i-star" x="78" y="153" width="26" height="26"/>
+        <use href="#i-star" x="687" y="158" width="22" height="22"/>
+        <use href="#i-star" x="164" y="247" width="12" height="12"/>
+        <use href="#i-star" x="643" y="225" width="14" height="14"/>
+      </svg>
       <img src="assets/storybook-1920.webp" srcset="assets/storybook-960.webp 960w, assets/storybook-1920.webp 1920w" sizes="(max-width: 700px) 100vw, (max-width: 1250px) 62vw, 800px" width="1920" height="1080" alt="" fetchpriority="high">
-      <svg class="icon" aria-hidden="true"><use href="#i-star"/></svg> <svg class="icon" aria-hidden="true"><use href="#i-star"/></svg> <svg class="icon" aria-hidden="true"><use href="#i-star"/></svg> <svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>
     </div>
   </section>
   <section class="sample" aria-label="虚构数据预览">
@@ -69,9 +83,11 @@
         <label for="year"><svg class="icon" aria-hidden="true"><use href="#i-rail"/></svg>年度统计</label>
       </div>
       <div class="output share">
-    <div class="sheet"><img class="paper" data-classic="examples/week.zh-CN.svg" data-storybook="examples/storybook.zh-CN.svg" src="examples/storybook.zh-CN.svg" width="960" height="508" alt="周卡示例，4 个项目，6 个活跃日，47 次提交"></div>
+    <div class="sheet"><img class="paper" data-classic="examples/week.zh-CN.svg" data-storybook="examples/storybook.zh-CN.svg" src="examples/storybook.zh-CN.svg" width="960" height="508" alt="周卡示例，4 个项目，6 个活跃日，47 次提交">
+      <button class="zoom" type="button" aria-haspopup="dialog" hidden><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg>放大预览</button>
+    </div>
     <div class="explain">
-      <div class="chapter"><span>01</span> <svg class="icon" aria-hidden="true"><use href="#i-star"/></svg> 示例输出<label class="theme" hidden>配色 <select id="theme"><option value="storybook">书页</option><option value="classic">经典</option></select></label></div>
+      <div class="chapter"><span>01</span> <svg class="icon" aria-hidden="true"><use href="#i-star"/></svg> 示例输出<label class="theme" hidden>配色 <span class="swatch" aria-hidden="true"></span><select id="theme"><option value="storybook">书页</option><option value="classic">经典</option></select></label></div>
       <h2>一周提交，按天分色</h2>
       <p>一种颜色代表一个项目。周卡用代号、日期和数字展示提交情况，隐去项目名和提交内容。</p>
       <div class="terminal">
@@ -90,7 +106,9 @@
 <code>paper-kite · Cache the font manifest (#101)</code>
 <strong>11 月 4 日 · 周二 · 10 次提交</strong>
 <code>orchard · Remember the active view (#11)</code>
-<code>paper-kite · Document print settings (#111)</code></div></div>
+<code>paper-kite · Document print settings (#111)</code></div>
+      <button class="zoom" type="button" aria-haspopup="dialog" hidden><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg>放大预览</button>
+    </div>
     <div class="explain">
       <div class="chapter"><span>02</span> <svg class="icon" aria-hidden="true"><use href="#i-star"/></svg> 示例输出</div>
       <h2>给自己留一份底稿</h2>
@@ -104,7 +122,9 @@
     </div>
   </div>
 <div class="output year">
-    <div class="sheet"><div class="paper year-sheet"><div><b>2025</b><span>467 次提交 · 4 个项目</span></div><ol aria-label="每月提交量"><li style="--bar:22%"><b>18</b><i></i><span>1月</span></li><li style="--bar:34%"><b>28</b><i></i><span>2月</span></li><li style="--bar:40%"><b>33</b><i></i><span>3月</span></li><li style="--bar:19%"><b>16</b><i></i><span>4月</span></li><li style="--bar:66%"><b>55</b><i></i><span>5月</span></li><li style="--bar:59%"><b>49</b><i></i><span>6月</span></li><li style="--bar:37%"><b>31</b><i></i><span>7月</span></li><li style="--bar:40%"><b>33</b><i></i><span>8月</span></li><li style="--bar:53%"><b>44</b><i></i><span>9月</span></li><li style="--bar:55%"><b>46</b><i></i><span>10月</span></li><li style="--bar:100%"><b>83</b><i></i><span>11月</span></li><li style="--bar:37%"><b>31</b><i></i><span>12月</span></li></ol></div></div>
+    <div class="sheet"><div class="paper year-sheet"><div><b>2025</b><span>467 次提交 · 4 个项目</span></div><ol aria-label="每月提交量"><li style="--bar:22%"><b>18</b><i></i><span>1月</span></li><li style="--bar:34%"><b>28</b><i></i><span>2月</span></li><li style="--bar:40%"><b>33</b><i></i><span>3月</span></li><li style="--bar:19%"><b>16</b><i></i><span>4月</span></li><li style="--bar:66%"><b>55</b><i></i><span>5月</span></li><li style="--bar:59%"><b>49</b><i></i><span>6月</span></li><li style="--bar:37%"><b>31</b><i></i><span>7月</span></li><li style="--bar:40%"><b>33</b><i></i><span>8月</span></li><li style="--bar:53%"><b>44</b><i></i><span>9月</span></li><li style="--bar:55%"><b>46</b><i></i><span>10月</span></li><li style="--bar:100%"><b>83</b><i></i><span>11月</span></li><li style="--bar:37%"><b>31</b><i></i><span>12月</span></li></ol></div>
+      <button class="zoom" type="button" aria-haspopup="dialog" hidden><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg>放大预览</button>
+    </div>
     <div class="explain">
       <div class="chapter"><span>03</span> <svg class="icon" aria-hidden="true"><use href="#i-star"/></svg> 示例输出</div>
       <h2>把一年的足迹连起来</h2>
@@ -120,6 +140,14 @@
     </div>
   </section>
 </main>
+<dialog aria-labelledby="viewer-title">
+  <div class="viewer-bar">
+    <h2 id="viewer-title"></h2>
+    <button type="button" id="enlarge" aria-pressed="false">放大</button>
+    <button type="button" id="close" autofocus aria-label="关闭预览"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+  </div>
+  <div class="viewport" tabindex="0"></div>
+</dialog>
 <footer class="wrap"><span>Git Weekcard</span><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><a href="https://shindaialice.github.io/GitMetro/#map=1.2025.night.3.12-15-21-0-32-17-0-15-36-19-41-21.0-0-12-11-8-20-18-7-0-18-24-7.6-13-0-0-11-12-7-9-0-4-11-3.0-0-0-5-4-0-6-2-8-5-7-0">在 GitMetro 查看年度地图 <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a></footer>
 </body>
 </html>

@@ -13,7 +13,7 @@ from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
-VERSION = "0.3.0"
+VERSION = "0.4.0"
 UTC = timezone.utc
 DAY = timedelta(days=1)
 DEMO = date(2025, 11, 3)
@@ -226,6 +226,11 @@ def card(rows, monday, sample, zone, zh=False, theme="classic"):
         svg.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{radius}" fill="{fill}"/>')
 
     if story:
+        # Keep the ribbon and gold rule self-contained when sharing the SVG.
+        svg.append('<rect x="10" y="10" width="940" height="488" rx="21" fill="none" stroke="#e9ceaa"/>'
+                   '<path d="M453 0h54v75l-27-13-27 13Z" fill="#ac2c56"/>'
+                   '<path d="M458 0v67l22-11 22 11V0" fill="none" stroke="#efbb8b"/>'
+                   '<path d="M480 16q2 15 16 17-14 2-16 17-2-15-16-17 14-2 16-17Z" fill="#ffe6ac"/>')
         svg.append('<g transform="translate(35,24)" fill="#ae345a">'
                    '<path d="M2 15q13-1 22 6 9-7 22-6v24q-13-1-22 4-9-5-22-4Z"/>'
                    '<path d="M24 22Q16 15 6 13v21q11 2 18 7 7-5 18-7V13q-10 2-18 9Z" '
@@ -243,6 +248,9 @@ def card(rows, monday, sample, zone, zh=False, theme="classic"):
     text(920, 56, f"{monday}  –  {monday + 6 * DAY}   {zone}", 19, muted, 500, "end")
     rect(40, 96, 880, 2, 1, rule)
     rect(40, 408, 880, 2, 1, rule)
+    if story:
+        for y in (97, 409):
+            svg.append(f'<path d="M455 {y}h50m-34 0 9-5 9 5-9 5Z" fill="#d79a4a" stroke="#d79a4a"/>')
     text(38, 231, f"{total:,}", min(114, 346 // len(f"{total:,}")), weight=750)
     text(43, 269, "次提交" if zh else ("commit" if total == 1 else "commits"), 27, muted)
     for y, count, noun, unit in [(327, sum(map(bool, days)), "active day", "个活跃日"),

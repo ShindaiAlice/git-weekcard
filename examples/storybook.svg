@@ -3,6 +3,7 @@
 <desc id="desc">47 commits across 4 projects. Mon 7, Tue 10, Wed 8, Thu 6, Fri 13, Sat 3, Sun 0.</desc>
 <rect x="1" y="1" width="958" height="506" rx="29" fill="#fffaf4" stroke="#ebd4bd" stroke-width="2"/>
 <g font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">
+<rect x="10" y="10" width="940" height="488" rx="21" fill="none" stroke="#e9ceaa"/><path d="M453 0h54v75l-27-13-27 13Z" fill="#ac2c56"/><path d="M458 0v67l22-11 22 11V0" fill="none" stroke="#efbb8b"/><path d="M480 16q2 15 16 17-14 2-16 17-2-15-16-17 14-2 16-17Z" fill="#ffe6ac"/>
 <g transform="translate(35,24)" fill="#ae345a"><path d="M2 15q13-1 22 6 9-7 22-6v24q-13-1-22 4-9-5-22-4Z"/><path d="M24 22Q16 15 6 13v21q11 2 18 7 7-5 18-7V13q-10 2-18 9Z" fill="#fff7e7" stroke="#ae345a" stroke-width="2"/><path d="M23 22h2v18h-2ZM32 17v15l3-4 3 1V15Z"/><path d="M24 1q1 8 9 9-8 1-9 9-1-8-9-9 8-1 9-9Z" fill="#e0a34c"/></g>
 <text x="94" y="58" fill="#41273a" font-size="26" font-weight="750" text-anchor="start">Git Weekcard</text>
 <rect x="274" y="34" width="74" height="29" rx="14" fill="#fbe4e8"/>
@@ -10,6 +11,8 @@
 <text x="920" y="56" fill="#725362" font-size="19" font-weight="500" text-anchor="end">2025-11-03  –  2025-11-09   UTC</text>
 <rect x="40" y="96" width="880" height="2" rx="1" fill="#eddbc6"/>
 <rect x="40" y="408" width="880" height="2" rx="1" fill="#eddbc6"/>
+<path d="M455 97h50m-34 0 9-5 9 5-9 5Z" fill="#d79a4a" stroke="#d79a4a"/>
+<path d="M455 409h50m-34 0 9-5 9 5-9 5Z" fill="#d79a4a" stroke="#d79a4a"/>
 <text x="38" y="231" fill="#41273a" font-size="114" font-weight="750" text-anchor="start">47</text>
 <text x="43" y="269" fill="#725362" font-size="27" font-weight="600" text-anchor="start">commits</text>
 <text x="44" y="327" fill="#41273a" font-size="21" font-weight="600" text-anchor="start">6  active days</text>
