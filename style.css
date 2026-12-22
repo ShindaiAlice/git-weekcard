@@ -88,6 +88,11 @@ p{color:var(--muted)}
 .zoom{font-size:13px;font-weight:600;color:#834657;padding:6px 13px;border-radius:17px;border:1px solid #cf9f7982}
 .zoom:hover{background:#fff3df;border-color:#bc805a}
 .zoom .icon{width:16px;height:16px}
+.paper-tools{display:flex;align-items:center;justify-content:center;gap:8px 16px;flex-wrap:wrap}
+.compare:not([hidden]){display:inline-flex;align-items:center;gap:6px;color:#76354b;cursor:pointer;font:600 13px var(--sans);min-height:34px}
+.compare input{accent-color:var(--rose);margin:0;height:16px;width:16px;cursor:pointer}
+.compare input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.comparison{color:#773149;background:#fbe6dc;border-radius:6px;padding:6px 9px;margin-block:7px;font-size:14px}
 .paper{display:block;width:100%;height:auto;aspect-ratio:960/508;border-radius:3% / 6%;background:#fffdfa;
   box-shadow:0 6px 18px #6f36261c,0 1px 3px #8c584816}
 .notes-sheet,.year-sheet{border:1px solid #e9dacc;padding:4% 5%;overflow:auto}

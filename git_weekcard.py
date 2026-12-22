@@ -13,7 +13,7 @@ from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
-VERSION = "0.4.0"
+VERSION = "0.5.0"
 UTC = timezone.utc
 DAY = timedelta(days=1)
 DEMO = date(2025, 11, 3)
@@ -28,6 +28,7 @@ class Activity:
     days: list[int] = field(default_factory=lambda: [0] * 7)
     months: list[int] = field(default_factory=lambda: [0] * 12)
     notes: list[tuple[int, int, str, str]] = field(default_factory=list)
+    previous: list[int] = field(default_factory=lambda: [0] * 7)
 
 
 def discover(root: Path):
@@ -59,7 +60,7 @@ def offset(value):
     return timezone(timedelta(hours=int(hour), minutes=int(minutes)) * (1 if sign == "+" else -1))
 
 
-def collect(root, monday, year, emails, all_authors, notes, metro, zone):
+def collect(root, monday, year, emails, all_authors, notes, metro, zone, compare=False):
     rows, seen = [], set()
     start = (monday - date(1970, 1, 1)).days * 86400 - int(zone.utcoffset(None).total_seconds())
     jan = (date(year, 1, 1) - date(1970, 1, 1)).days * 86400
@@ -95,13 +96,16 @@ def collect(root, monday, year, emails, all_authors, notes, metro, zone):
                 stamp = int(ts)
                 day = (stamp - start) // 86400
                 annual = metro and jan <= stamp < end
-                if not (0 <= day < 7 or annual) or sha in seen:
+                prior = compare and -7 <= day < 0
+                if not (prior or 0 <= day < 7 or annual) or sha in seen:
                     continue
                 if not all_authors and author.decode("utf-8", "replace").casefold() not in wanted:
                     continue
                 seen.add(sha)
                 if annual:
                     row.months[datetime.fromtimestamp(stamp, UTC).month - 1] += 1
+                if prior:
+                    row.previous[day + 7] += 1
                 if 0 <= day < 7:
                     row.days[day] += 1
                     if notes:
@@ -124,9 +128,11 @@ def demo():
         ("sidecar", [0, 1, 0, 1, 2, 0, 0], [0, 0, 0, 5, 4, 0, 6, 2, 8, 5, 7, 0],
          ["Improve error messages", "Update the changelog", "Tag the release"]),
     ]
+    previous = [[2, 4, 2, 1, 4, 1, 0], [1, 1, 3, 2, 0, 2, 0],
+                [0, 1, 2, 3, 3, 0, 0], [1, 0, 0, 0, 1, 0, 1]]
     rows = []
     for i, (name, days, months, titles) in enumerate(samples):
-        row = Activity(name, days, months)
+        row = Activity(name, days, months, previous=previous[i])
         for d, count in enumerate(days):
             for n in range(count):
                 key = i * 100 + d * 10 + n
@@ -164,7 +170,16 @@ def literal(text):
     return f"{fence} {text} {fence}"
 
 
-def markdown(rows, monday, sample, zone, zh=False, by_day=False):
+def week_totals(rows, previous=False):
+    series = [r.previous if previous else r.days for r in rows]
+    return [sum(values) for values in zip(*series)] if series else [0] * 7
+
+
+def change(value):
+    return f"{value:+,}" if value else "0"
+
+
+def markdown(rows, monday, sample, zone, zh=False, by_day=False, compare=False):
     heading = "Git 周报" if zh else "Git week"
     result = [f"# {heading} · {monday} – {monday + 6 * DAY} {zone}", "",
               "> 私用草稿，含项目目录名、提交标题和短哈希。" if zh else
@@ -175,6 +190,16 @@ def markdown(rows, monday, sample, zone, zh=False, by_day=False):
     names = Counter(r.name for r in active)
     groups = {}
     weekdays = WEEKDAYS_ZH if zh else WEEKDAYS
+    if compare:
+        current, previous = week_totals(rows), week_totals(rows, True)
+        header = ["周一开始", *weekdays, "合计"] if zh else ["Week of", *weekdays, "Total"]
+        result.extend(["## 提交量对比" if zh else "## Commits by week", "",
+                       "| " + " | ".join(header) + " |", "| --- |" + " ---: |" * 8])
+        for start, days in ((monday, current), (monday - 7 * DAY, previous)):
+            result.append(f"| {start} | " + " | ".join(map(str, [*days, sum(days)])) + " |")
+        diff = [change(a - b) for a, b in zip(current, previous)]
+        diff.append(change(sum(current) - sum(previous)))
+        result.extend([("| 变化 | " if zh else "| Change | ") + " | ".join(diff) + " |", ""])
     for i, row in enumerate(active, 1):
         name = literal(row.name) + (f" ({alias(i)})" if names[row.name] > 1 else "")
         for day, stamp, sha, title in row.notes:
@@ -190,7 +215,7 @@ def markdown(rows, monday, sample, zone, zh=False, by_day=False):
     return "\n".join(result).rstrip() + "\n"
 
 
-def card(rows, monday, sample, zone, zh=False, theme="classic"):
+def card(rows, monday, sample, zone, zh=False, theme="classic", compare=False):
     """Draw only counts, dates and rank labels. No Git strings enter this function's output."""
     active = [r.days for r in rows if sum(r.days)]
     groups = active[:4]
@@ -198,8 +223,9 @@ def card(rows, monday, sample, zone, zh=False, theme="classic"):
     if len(active) > 4:
         groups.append(list(map(sum, zip(*active[4:]))))
         labels.append("其他" if zh else "others")
-    days = list(map(sum, zip(*active))) if active else [0] * 7
-    total, high = sum(days), max(days) or 1
+    days = week_totals(rows)
+    previous = week_totals(rows, True) if compare else [0] * 7
+    total, high = sum(days), max(days + previous) or 1
     title = ("Demo · " if sample else "") + f"Git Weekcard · {monday} to {monday + 6 * DAY} {zone}"
     weekdays = WEEKDAYS_ZH if zh else WEEKDAYS
     details = ", ".join(f"{d} {v}" for d, v in zip(weekdays, days))
@@ -207,6 +233,12 @@ def card(rows, monday, sample, zone, zh=False, theme="classic"):
     if zh:
         title = ("示例 · " if sample else "") + f"Git 周卡 · {monday} 至 {monday + 6 * DAY} {zone}"
         desc = f"{len(active)} 个项目，共 {total} 次提交。{details}。"
+    if compare:
+        before = sum(previous)
+        delta = change(total - before)
+        prior_days = ", ".join(f"{d} {v}" for d, v in zip(weekdays, previous))
+        desc += (f" 前一周从 {monday - 7 * DAY} 开始，共 {before} 次，变化 {delta}。{prior_days}。" if zh else
+                 f" Previous week of {monday - 7 * DAY}: {before} commits. Change {delta}. {prior_days}.")
     story = theme == "storybook"
     ink, muted = ("#41273a", "#725362") if story else ("#1b253e", "#59657a")
     colors = ("#b3315d", "#e6a04e", "#589694", "#996aaa", "#516082") if story else COLORS
@@ -251,14 +283,22 @@ def card(rows, monday, sample, zone, zh=False, theme="classic"):
     if story:
         for y in (97, 409):
             svg.append(f'<path d="M455 {y}h50m-34 0 9-5 9 5-9 5Z" fill="#d79a4a" stroke="#d79a4a"/>')
-    text(38, 231, f"{total:,}", min(114, 346 // len(f"{total:,}")), weight=750)
-    text(43, 269, "次提交" if zh else ("commit" if total == 1 else "commits"), 27, muted)
+    text(38, 213 if compare else 231, f"{total:,}", min(102 if compare else 114, 346 // len(f"{total:,}")), weight=750)
+    text(43, 247 if compare else 269, "次提交" if zh else ("commit" if total == 1 else "commits"), 27, muted)
+    if compare:
+        shade = "#927687" if story else "#738199"
+        rect(44, 273, 13, 13, 3, shade)
+        label = (f"前一周 {before:,}  ·  {delta}" if zh else f"Prev. {before:,}  ·  {delta}")
+        text(66, 286, label, min(18, 312 // len(label)), muted)
     for y, count, noun, unit in [(327, sum(map(bool, days)), "active day", "个活跃日"),
                                  (365, len(active), "project", "个项目")]:
         text(44, y, f"{count}  {unit}" if zh else f"{count}  {noun}{'' if count == 1 else 's'}", 21)
     for d, value in enumerate(days):
         x = 311 + d * 94
-        rect(x - 31, 160, 62, 188, 11, "#f5eae4" if story else "#edeef0")
+        width = 42 if compare else 62
+        left = x - (34 if compare else 31)
+        track = "#f5eae4" if story else "#edeef0"
+        rect(left, 160, width, 188, 11, track)
         y = 348
         segments = [(colors[i], g[d]) for i, g in enumerate(groups) if g[d]]
         height = max(round(188 * value / high), len(segments) * 6)
@@ -268,9 +308,18 @@ def card(rows, monday, sample, zone, zh=False, theme="classic"):
             size = 4 + round(free * (before + n) / value) - round(free * before / value)
             before += n
             y -= size
-            rect(x - 31, y, 62, size, min(10, size // 2), color)
+            rect(left, y, width, size, min(10, size // 2), color)
             y -= 2
-        text(x, 334 - height, f"{value:,}", 19 if value < 10000 else 13, ink, 700, "middle")
+        if compare:
+            prior = previous[d]
+            ph = max(4, round(188 * prior / high)) if prior else 0
+            rect(x + 14, 160, 20, 188, 9, track)
+            if ph:
+                rect(x + 14, 348 - ph, 20, ph, min(8, ph // 2), shade)
+            text(x - 13, 334 - height, f"{value:,}", min(19, 60 // len(f"{value:,}")), ink, 700, "middle")
+            text(x + 24, 334 - ph, f"{prior:,}", min(16, 50 // len(f"{prior:,}")), muted, 600, "middle")
+        else:
+            text(x, 334 - height, f"{value:,}", 19 if value < 10000 else 13, ink, 700, "middle")
         text(x, 381, weekdays[d], 17, muted, 600, "middle")
     for i, group in enumerate(groups):
         x = 40 + 880 // max(len(groups), 3) * i
@@ -312,6 +361,7 @@ def main(argv=None):
     authors.add_argument("--email", action="append", default=[], help="exact author email, repeatable")
     authors.add_argument("--all-authors", action="store_true", help="include everyone instead of Git user.email")
     p.add_argument("--card", type=Path, metavar="FILE.svg", help="share card (week.svg if no outputs specified)")
+    p.add_argument("--compare", action="store_true", help="compare daily counts to the preceding Monday–Sunday week in cards and notes")
     p.add_argument("--theme", choices=["classic", "storybook"], default="classic", help="color palette for the SVG card")
     p.add_argument("--notes", type=Path, metavar="FILE.md", help="private Markdown with commit subjects and IDs")
     p.add_argument("--metro", type=Path, metavar="FILE.json", help="GitMetro counts for the selected calendar year")
@@ -328,6 +378,8 @@ def main(argv=None):
     zh = args.lang == "zh"
     if not (args.notes or annual or args.card):
         args.card = Path("week.svg")
+    if args.compare and not (args.notes or args.card):
+        p.error("--compare needs a weekly output. Use --card or --notes with annual options.")
     selected = DEMO if args.demo else args.week or datetime.now(args.offset).date() - 7 * DAY * args.last_week
     if not 1970 <= selected.year <= 9998:
         p.error("Choose a year from 1970 to 9998.")
@@ -336,15 +388,15 @@ def main(argv=None):
     monday = selected - selected.weekday() * DAY
     try:
         rows = demo() if args.demo else collect(args.root or Path("."), monday, selected.year,
-                                                args.email, args.all_authors, args.notes, annual, args.offset)
+                                                args.email, args.all_authors, args.notes, annual, args.offset, args.compare)
         rows.sort(key=lambda r: -sum(r.days))
         if not sum(sum(r.days) for r in rows) and (args.card or args.notes):
             print("No matches this week. Check --week and --email.", file=sys.stderr)
         outputs = []
         if args.card:
-            outputs.append((args.card, (".svg", card(rows, monday, args.demo, args.offset, zh, args.theme))))
+            outputs.append((args.card, (".svg", card(rows, monday, args.demo, args.offset, zh, args.theme, args.compare))))
         if args.notes:
-            notes = markdown(rows, monday, args.demo, args.offset, zh, args.group_by == "day")
+            notes = markdown(rows, monday, args.demo, args.offset, zh, args.group_by == "day", args.compare)
             outputs.append((args.notes, (".md", notes)))
         if annual:
             data = snapshot(rows, selected.year, args.demo)

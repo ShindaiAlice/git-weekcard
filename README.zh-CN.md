@@ -2,7 +2,7 @@
 
 把多个本地 Git 仓库的记录整理成一张周卡和一份私用 Markdown 周报草稿。只需一个 Python 文件，无需装包、注册或调用模型。
 
-[下载 git_weekcard.py](https://github.com/ShindaiAlice/git-weekcard/releases/latest/download/git_weekcard.py) · [交互预览](https://shindaialice.github.io/git-weekcard/zh.html) · [离线预览包](https://github.com/ShindaiAlice/git-weekcard/releases/latest/download/Git-Weekcard-offline.zip) · [English](README.md) · [代码许可 MIT](LICENSE) · [插画说明](docs/ARTWORK.md) · [27 秒中文演示](https://github.com/ShindaiAlice/git-weekcard/releases/download/v0.4.0/git-weekcard-zh.mp4)
+[下载 git_weekcard.py](https://github.com/ShindaiAlice/git-weekcard/releases/latest/download/git_weekcard.py) · [交互预览](https://shindaialice.github.io/git-weekcard/zh.html) · [离线预览包](https://github.com/ShindaiAlice/git-weekcard/releases/latest/download/Git-Weekcard-offline.zip) · [English](README.md) · [代码许可 MIT](LICENSE) · [插画说明](docs/ARTWORK.md) · [34 秒中文演示](https://github.com/ShindaiAlice/git-weekcard/releases/download/v0.5.0/git-weekcard-zh.mp4)
 
 [![Git Weekcard 书页配色示例，一周 4 个项目，6 天有提交，共 47 次](docs/preview-zh.png)](https://shindaialice.github.io/git-weekcard/zh.html)
 
@@ -29,6 +29,19 @@ python git_weekcard.py --demo --lang zh --theme storybook --card demo.svg --note
 | [`--metro year.json`](examples/metro.json) | 该年提交最多的五个项目的编号和月度计数。[直接预览这份年度地图](https://shindaialice.github.io/GitMetro/?example=weekcard)。 |
 
 周卡和 JSON 省略真实名称、路径、邮箱、提交内容和哈希。日期和活动规律仍有可能被认出。提交次数不能衡量工作质量。
+
+## 和前一周对比
+
+在预览中勾选 **对比前一周**，或者给命令加 `--compare`。彩色宽柱按项目拆分所选周，右侧细柱是前一周同一天。示例从 35 次增加到 47 次。点「放大预览」可以查看每日数字。
+
+[查看对比周卡](examples/storybook-compare.zh-CN.svg) · [查看包含两周小计的私用草稿](examples/daily-compare.zh-CN.md)
+
+```sh
+python git_weekcard.py --demo --compare --lang zh --theme storybook --card compare.svg
+python git_weekcard.py . --last-week --compare --offset +08:00 --lang zh --card report.svg --notes private.md --group-by day
+```
+
+两周都按同一时区、作者筛选和去重方式统计。脚本只读一次 Git 历史，草稿开头列出两周每日总数和差值，正文只列所选周的提交。没有记录时计为零。使用 `--last-week` 对比最近两个完整周，本周尚未结束时请留意统计区间。GitMetro 年度数据不受此选项影响。
 
 ## 按天回顾
 

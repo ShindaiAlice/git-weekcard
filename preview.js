@@ -4,16 +4,31 @@ const terminals=[...document.querySelectorAll('.terminal')]
 const palette=document.getElementById('theme')
 const card=document.querySelector('.share img')
 const example=document.querySelector('.share a.example')
+const toggles=[...document.querySelectorAll('.compare input')]
+const notesExample=document.querySelector('.notes a.example')
+const notesDefault=notesExample.href
+const description=document.querySelector('.share .explain p')
+const cardText=description.textContent,cardAlt=card.alt
+let compare=false
 const render=()=>{
-  card.src=card.dataset[palette.value]
+  card.src=card.dataset[palette.value+(compare?'Compare':'')]
+  card.alt=cardAlt+(compare?(zh?'。前一周 35 次，增加 12 次。':'. Previous week 35, up by 12.'):'')
+  description.textContent=compare?(zh?'彩色宽柱是本周提交，右侧细柱是前一周同一天。两周共用刻度，示例从 35 次增加到 47 次。':
+    'Wide bars show this week. Narrow bars compare the same weekday one week earlier. The sample rose from 35 to 47 commits.'):cardText
+  document.querySelector('.notes .comparison').hidden=!compare
+  document.querySelector('.notes-sheet').scrollTop=0
   palette.parentElement.dataset.theme=palette.value
   example.href=card.src
-  example.download=(palette.value==='classic'?'week':'storybook')+(zh?'.zh-CN.svg':'.svg')
+  const suffix=compare?'-compare':''
+  example.download=(palette.value==='classic'?'week':'storybook')+suffix+(zh?'.zh-CN.svg':'.svg')
+  notesExample.href=compare?notesExample.dataset.compare:notesDefault
+  notesExample.download=(zh?'daily':'weekly')+suffix+(zh?'.zh-CN.md':'.md')
   for(const panel of terminals){
     const code=panel.querySelector('code')
     const source=panel.querySelector('select').value
     const template=code.dataset[source]
-    const command=palette.value==='classic'?template.replace(' --theme storybook',''):template
+    let command=palette.value==='classic'?template.replace(' --theme storybook',''):template
+    if(compare&&!panel.closest('.year'))command+=' --compare'
     // Wrap between arguments, keeping flags like --theme on one line.
     code.replaceChildren()
     for(const word of command.split(' ')){
@@ -29,6 +44,15 @@ const render=()=>{
 }
 palette.parentElement.hidden=false
 palette.onchange=render
+for(const box of toggles){
+  box.parentElement.hidden=false
+  box.checked=false
+  box.onchange=()=>{
+    compare=box.checked
+    for(const other of toggles)other.checked=compare
+    render()
+  }
+}
 for(const panel of terminals){
   const code=panel.querySelector('code')
   code.dataset.demo=code.textContent

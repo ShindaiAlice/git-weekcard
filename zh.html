@@ -83,8 +83,11 @@
         <label for="year"><svg class="icon" aria-hidden="true"><use href="#i-rail"/></svg>年度统计</label>
       </div>
       <div class="output share">
-    <div class="sheet"><img class="paper" data-classic="examples/week.zh-CN.svg" data-storybook="examples/storybook.zh-CN.svg" src="examples/storybook.zh-CN.svg" width="960" height="508" alt="周卡示例，4 个项目，6 个活跃日，47 次提交">
-      <button class="zoom" type="button" aria-haspopup="dialog" hidden><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg>放大预览</button>
+    <div class="sheet"><img class="paper" data-classic="examples/week.zh-CN.svg" data-classic-compare="examples/week-compare.zh-CN.svg" data-storybook="examples/storybook.zh-CN.svg" data-storybook-compare="examples/storybook-compare.zh-CN.svg" src="examples/storybook.zh-CN.svg" width="960" height="508" alt="周卡示例，4 个项目，6 个活跃日，47 次提交">
+      <div class="paper-tools">
+        <button class="zoom" type="button" aria-haspopup="dialog" hidden><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg>放大预览</button>
+        <label class="compare" hidden><input type="checkbox" id="compare">对比前一周</label>
+      </div>
     </div>
     <div class="explain">
       <div class="chapter"><span>01</span> <svg class="icon" aria-hidden="true"><use href="#i-star"/></svg> 示例输出<label class="theme" hidden>配色 <span class="swatch" aria-hidden="true"></span><select id="theme"><option value="storybook">书页</option><option value="classic">经典</option></select></label></div>
@@ -101,13 +104,17 @@
 <div class="output notes">
     <div class="sheet"><div class="paper notes-sheet" tabindex="0">
 <b>私用草稿 · 虚构示例节选</b>
+<div class="comparison" hidden>本周 47 次 · 前一周 35 次 · 增加 12 次</div>
 <strong>11 月 3 日 · 周一 · 7 次提交</strong>
 <code>orchard · Move filters into the toolbar (#1)</code>
 <code>paper-kite · Cache the font manifest (#101)</code>
 <strong>11 月 4 日 · 周二 · 10 次提交</strong>
 <code>orchard · Remember the active view (#11)</code>
 <code>paper-kite · Document print settings (#111)</code></div>
-      <button class="zoom" type="button" aria-haspopup="dialog" hidden><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg>放大预览</button>
+      <div class="paper-tools">
+        <button class="zoom" type="button" aria-haspopup="dialog" hidden><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg>放大预览</button>
+        <label class="compare" hidden><input type="checkbox" id="notes-compare">对比前一周</label>
+      </div>
     </div>
     <div class="explain">
       <div class="chapter"><span>02</span> <svg class="icon" aria-hidden="true"><use href="#i-star"/></svg> 示例输出</div>
@@ -118,7 +125,7 @@
         <button class="copy" hidden><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span>复制</span></button></div>
         <code data-local="python git_weekcard.py . --offset +08:00 --lang zh --notes daily.md --group-by day">python git_weekcard.py --demo --lang zh --notes daily.md --group-by day</code>
       </div>
-      <a class="example" href="examples/daily.zh-CN.md" download><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>下载草稿示例</a>
+      <a class="example" href="examples/daily.zh-CN.md" download data-compare="examples/daily-compare.zh-CN.md"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>下载草稿示例</a>
     </div>
   </div>
 <div class="output year">

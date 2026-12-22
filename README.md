@@ -2,7 +2,7 @@
 
 Turn a folder of Git repositories into a weekly SVG you can share and a separate Markdown draft for yourself. One Python file. No accounts, packages or model calls.
 
-[Download git_weekcard.py](https://github.com/ShindaiAlice/git-weekcard/releases/latest/download/git_weekcard.py) · [Interactive preview](https://shindaialice.github.io/git-weekcard/) · [Offline preview](https://github.com/ShindaiAlice/git-weekcard/releases/latest/download/Git-Weekcard-offline.zip) · [简体中文](README.zh-CN.md) · [MIT code](LICENSE) · [Artwork](docs/ARTWORK.md) · [27s demo · 中文](https://github.com/ShindaiAlice/git-weekcard/releases/download/v0.4.0/git-weekcard-zh.mp4)
+[Download git_weekcard.py](https://github.com/ShindaiAlice/git-weekcard/releases/latest/download/git_weekcard.py) · [Interactive preview](https://shindaialice.github.io/git-weekcard/) · [Offline preview](https://github.com/ShindaiAlice/git-weekcard/releases/latest/download/Git-Weekcard-offline.zip) · [简体中文](README.zh-CN.md) · [MIT code](LICENSE) · [Artwork](docs/ARTWORK.md) · [34s demo · 中文](https://github.com/ShindaiAlice/git-weekcard/releases/download/v0.5.0/git-weekcard-zh.mp4)
 
 [![Git Weekcard with a sample of 47 commits in 4 projects across 6 days](docs/preview.png)](https://shindaialice.github.io/git-weekcard/)
 
@@ -29,6 +29,19 @@ The CLI defaults to [Classic](examples/week.svg). Pass `--theme storybook` for [
 | [`--metro year.json`](examples/metro.json) | Counts for each month of the selected year, using aliases for the five busiest projects. [See the demo year in GitMetro](https://shindaialice.github.io/GitMetro/?example=weekcard). |
 
 The card and JSON omit names, paths, emails, commit messages and hashes. Dates and patterns can still identify work. These counts describe Git history, not productivity.
+
+## Compare consecutive weeks
+
+Select **Compare prior week** in the preview or add `--compare`. The wide bars show the selected week by project. The narrow bars use the same scale for the preceding Monday through Sunday. In the demo, the count rises from 35 to 47.
+
+[Comparison SVG](examples/storybook-compare.svg) · [Sample notes with daily changes](examples/weekly-compare.md)
+
+```sh
+python git_weekcard.py --demo --compare --theme storybook --card compare.svg
+python git_weekcard.py . --last-week --compare --card report.svg --notes private.md
+```
+
+The script reads Git history once with the same offset, author filter and deduplication for both periods. Notes include a daily comparison table and list commit details only for the selected week. Empty days count as zero. Use `--last-week` to compare two completed weeks. The current week may still be in progress. Annual GitMetro data stays unchanged.
 
 ## Read your week day by day
 

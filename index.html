@@ -83,8 +83,11 @@
         <label for="year"><svg class="icon" aria-hidden="true"><use href="#i-rail"/></svg>Year in Git</label>
       </div>
       <div class="output share">
-    <div class="sheet"><img class="paper" data-classic="examples/week.svg" data-storybook="examples/storybook.svg" src="examples/storybook.svg" width="960" height="508" alt="Weekly sample with 47 commits across 4 projects in 6 days">
-      <button class="zoom" type="button" aria-haspopup="dialog" hidden><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg>View larger</button>
+    <div class="sheet"><img class="paper" data-classic="examples/week.svg" data-classic-compare="examples/week-compare.svg" data-storybook="examples/storybook.svg" data-storybook-compare="examples/storybook-compare.svg" src="examples/storybook.svg" width="960" height="508" alt="Weekly sample with 47 commits across 4 projects in 6 days">
+      <div class="paper-tools">
+        <button class="zoom" type="button" aria-haspopup="dialog" hidden><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg>View larger</button>
+        <label class="compare" hidden><input type="checkbox" id="compare">Compare prior week</label>
+      </div>
     </div>
     <div class="explain">
       <div class="chapter"><span>01</span> <svg class="icon" aria-hidden="true"><use href="#i-star"/></svg> SAMPLE OUTPUT<label class="theme" hidden>Palette <span class="swatch" aria-hidden="true"></span><select id="theme"><option value="storybook">Storybook</option><option value="classic">Classic</option></select></label></div>
@@ -101,6 +104,7 @@
 <div class="output notes">
     <div class="sheet"><div class="paper notes-sheet" tabindex="0">
 <b>PRIVATE · FICTIONAL EXCERPT</b>
+<div class="comparison" hidden>47 this week · 35 previously · +12</div>
 <strong>orchard · 21</strong>
 <code>– Move filters into the toolbar (#1)</code>
 <code>– Remember the active view (#2)</code>
@@ -108,7 +112,10 @@
 <strong>paper-kite · 14</strong>
 <code>– Cache the font manifest (#101)</code>
 <code>– Fix page breaks (#102)</code></div>
-      <button class="zoom" type="button" aria-haspopup="dialog" hidden><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg>View larger</button>
+      <div class="paper-tools">
+        <button class="zoom" type="button" aria-haspopup="dialog" hidden><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg>View larger</button>
+        <label class="compare" hidden><input type="checkbox" id="notes-compare">Compare prior week</label>
+      </div>
     </div>
     <div class="explain">
       <div class="chapter"><span>02</span> <svg class="icon" aria-hidden="true"><use href="#i-star"/></svg> SAMPLE OUTPUT</div>
@@ -119,7 +126,7 @@
         <button class="copy" hidden><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button></div>
         <code data-local="python git_weekcard.py . --notes weekly.md">python git_weekcard.py --demo --notes weekly.md</code>
       </div>
-      <a class="example" href="examples/weekly.md" download><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Download sample Markdown</a>
+      <a class="example" href="examples/weekly.md" download data-compare="examples/weekly-compare.md"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Download sample Markdown</a>
     </div>
   </div>
 <div class="output year">

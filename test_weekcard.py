@@ -228,8 +228,65 @@ class WeekcardTest(unittest.TestCase):
                 html = archive.read(page)
                 self.assertIn(b64encode(script), html)
                 self.assertIn(b'src="data:image/webp;base64,', html)
-                for filename in (f"week{suffix}.svg", f"storybook{suffix}.svg", note):
+                for filename in (f"week{suffix}.svg", f"storybook{suffix}.svg", note,
+                                 f"week-compare{suffix}.svg", f"storybook-compare{suffix}.svg",
+                                 note.replace(suffix + ".md", "-compare" + suffix + ".md")):
                     self.assertIn(b64encode((HERE / "examples" / filename).read_bytes()), html)
+
+    def test_compare_demo_and_offline_examples_are_exact(self):
+        self.env["PATH"] = str(self.root)
+        for lang, suffix, note in [("en", "", "weekly"), ("zh", ".zh-CN", "daily")]:
+            for theme, label in [("classic", "week"), ("storybook", "storybook")]:
+                self.run_tool("--demo", "--compare", "--lang", lang, "--theme", theme,
+                              "--card", self.svg, "--notes", self.md, "--force",
+                              "--group-by", "project" if lang == "en" else "day")
+                for path, filename in [(self.svg, f"{label}-compare{suffix}.svg"),
+                                       (self.md, f"{note}-compare{suffix}.md")]:
+                    self.assertEqual(path.read_bytes().replace(b"\r\n", b"\n"),
+                                     (HERE / "examples" / filename).read_bytes().replace(b"\r\n", b"\n"))
+                self.assertIn("2025-10-27", ET.parse(self.svg).findtext("{http://www.w3.org/2000/svg}desc"))
+                self.assertIn("+12", self.md.read_text("utf8"))
+        self.run_tool("--demo", "--compare", "--metro-link", fail=True)
+
+    def test_compare_week_boundaries_privacy_and_year_do_not_mix(self):
+        repo = self.repo()
+        # Selected Monday 2025-01-06 starts Sunday at 16:00 UTC.
+        self.commit(repo, "Older", "2024-12-29T15:59:59Z")
+        old = self.commit(repo, "Previous Monday", "2024-12-29T16:00:00Z")
+        self.commit(repo, "Previous Sunday", "2025-01-05T15:59:59Z")
+        self.commit(repo, "Other author", "2025-01-04T16:00:00Z", "other@example.invalid")
+        new = self.commit(repo, "Selected Monday", "2025-01-05T16:00:00Z")
+        self.commit(repo, "Following week", "2025-01-12T16:00:00Z")
+        self.git(self.root, "clone", str(repo), "second-copy")
+        self.run_tool(self.root, "--week", "2025-01-06", "--compare", "--offset", "+08:00",
+                      "--email", EMAIL, "--card", self.svg, "--notes", self.md, "--metro", self.json)
+        svg = self.svg.read_text("utf8")
+        report = self.md.read_text("utf8")
+        self.assertIn("| 2025-01-06 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |", report)
+        self.assertIn("| 2024-12-30 | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 2 |", report)
+        self.assertIn("| Change | 0 | 0 | 0 | 0 | 0 | 0 | -1 | -1 |", report)
+        self.assertIn("Selected Monday", report)
+        for private in [old, "Previous Monday", "Previous Sunday", "Older", "Other author", "Following week"]:
+            self.assertNotIn(private, report)
+        for private in [repo.name, old, new, EMAIL, "Selected Monday", "Previous Monday"]:
+            self.assertNotIn(private, svg)
+        self.assertIn("Change -1", svg)
+        self.assertEqual(json.loads(self.json.read_text("utf8"))["lines"][0]["counts"], [3] + [0] * 11)
+
+    def test_compare_empty_periods_and_prior_only_projects(self):
+        repo = self.repo()
+        self.commit(repo, "Earlier", "2025-01-01T00:00:00Z")
+        for week, delta in [("2025-01-01", "+1"), ("2025-01-08", "-1"), ("2025-01-15", "0")]:
+            self.run_tool(self.root, "--week", week, "--compare", "--force", "--notes", self.md, "--card", self.svg)
+            svg = ET.parse(self.svg)
+            desc = svg.findtext("{http://www.w3.org/2000/svg}desc")
+            self.assertIn("Change " + delta + ".", desc)
+            if delta != "+1":
+                self.assertNotIn("Earlier", self.md.read_text("utf8"))
+                self.assertIn("0 commits across 0 projects", desc)
+        self.assertIn("File exists", self.run_tool("--demo", "--compare", fail=True))
+        self.run_tool("--demo", "--compare", "--force")
+        self.assertIn("Change +12", (self.work / "week.svg").read_text("utf8"))
 
     def test_preflight_and_overwrite(self):
         self.md.write_text("keep me", "utf8")
