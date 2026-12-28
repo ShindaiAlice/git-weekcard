@@ -229,6 +229,7 @@ class WeekcardTest(unittest.TestCase):
                 self.assertIn(b64encode(script), html)
                 self.assertIn(b'src="data:image/webp;base64,', html)
                 for filename in (f"week{suffix}.svg", f"storybook{suffix}.svg", note,
+                                 f"calendar{suffix}.svg", f"calendar-storybook{suffix}.svg",
                                  f"week-compare{suffix}.svg", f"storybook-compare{suffix}.svg",
                                  note.replace(suffix + ".md", "-compare" + suffix + ".md")):
                     self.assertIn(b64encode((HERE / "examples" / filename).read_bytes()), html)
@@ -287,6 +288,67 @@ class WeekcardTest(unittest.TestCase):
         self.assertIn("File exists", self.run_tool("--demo", "--compare", fail=True))
         self.run_tool("--demo", "--compare", "--force")
         self.assertIn("Change +12", (self.work / "week.svg").read_text("utf8"))
+
+    def test_calendar_examples_share_both_weekly_totals(self):
+        self.env["PATH"] = str(self.root)
+        for lang, suffix in [("zh", ".zh-CN"), ("en", "")]:
+            for theme, stem in [("storybook", "calendar-storybook"), ("classic", "calendar")]:
+                self.run_tool("--demo", "--lang", lang, "--theme", theme, "--calendar", self.svg, "--force")
+                self.assertEqual(self.svg.read_text("utf8"), (HERE / "examples" / f"{stem}{suffix}.svg").read_text("utf8"))
+                root = ET.parse(self.svg).getroot()
+                cells = root.findall(".//*[@data-date]")
+                self.assertEqual(len(cells), 84)
+                counts = [int(c.get("data-count")) for c in cells]
+                self.assertEqual((sum(counts), sum(counts[-14:-7]), sum(counts[-7:])), (155, 35, 47))
+                self.assertEqual(sum(bool(n) for n in counts), 49)
+                lines = json.loads((HERE / "examples/metro.json").read_text("utf8"))["lines"]
+                for month in (9, 10):  # Entire months within the demo's 12 weeks.
+                    daily = sum(n for cell, n in zip(cells, counts)
+                                if cell.get("data-date").startswith(f"2025-{month:02d}-"))
+                    self.assertEqual(daily, sum(line["counts"][month - 1] for line in lines))
+                self.assertIn("13", root.findtext("{http://www.w3.org/2000/svg}desc"))
+                self.assertTrue(all("href" not in key for node in root.iter() for key in node.attrib))
+
+    def test_calendar_year_boundary_timezone_clone_dedup_and_private_notes(self):
+        repo = self.repo()
+        self.commit(repo, "Too old", "2024-10-13T15:59:59Z")
+        self.commit(repo, "First day", "2024-10-13T16:00:00Z")
+        self.commit(repo, "Prior Sunday", "2024-12-29T15:59:59Z")
+        self.commit(repo, "Monday", "2024-12-29T16:00:00Z")
+        self.commit(repo, "New Year", "2024-12-31T16:00:00Z")
+        self.commit(repo, "Other person", "2025-01-02T00:00:00Z", "other@example.invalid")
+        self.commit(repo, "Sunday", "2025-01-05T15:59:59Z")
+        self.commit(repo, "Too late", "2025-01-05T16:00:00Z")
+        self.git(self.root, "clone", str(repo), "mirror")
+        target = self.work / "calendar.svg"
+        self.run_tool(self.root, "--calendar", target, "--week", "2025-01-03", "--offset", "+08:00",
+                      "--email", EMAIL, "--notes", self.md, "--card", self.svg, "--compare", "--metro", self.json)
+        root = ET.parse(target).getroot()
+        by_date = {e.get("data-date"):int(e.get("data-count")) for e in root.findall(".//*[@data-date]")}
+        self.assertEqual(len(by_date), 84)
+        days = ["2024-10-14", "2024-12-29", "2024-12-30", "2025-01-01", "2025-01-05"]
+        self.assertEqual({d:v for d,v in by_date.items() if v}, dict.fromkeys(days, 1))
+        self.assertIn("Best streak · 2d", target.read_text("utf8"))
+        self.assertIn("3 commits", self.svg.read_text("utf8"))
+        self.assertIn("New Year", self.md.read_text("utf8"))
+        self.assertNotIn("First day", self.md.read_text("utf8"))
+        self.assertEqual(json.loads(self.json.read_text("utf8"))["lines"][0]["counts"][0], 2)
+        for value in [EMAIL, repo.name, "New Year", "mirror", "First day", str(repo)]:
+            self.assertNotIn(value, target.read_text("utf8"))
+
+    def test_empty_calendar_only_and_preflight(self):
+        self.repo()
+        target = self.work / "history.svg"
+        self.run_tool(self.root, "--week", "2024-02-29", "--calendar", target)
+        self.assertFalse(self.svg.exists())
+        self.assertIn("No matching commits", target.read_text("utf8"))
+        self.assertIn("2024-02-29", target.read_text("utf8"))
+        self.run_tool("--demo", "--card", self.svg, "--calendar", target, fail=True)
+        self.assertFalse(self.svg.exists())
+        self.run_tool("--demo", "--card", self.svg, "--calendar", self.svg, "--force", fail=True)
+        self.run_tool("--demo", "--calendar", self.md, fail=True)
+        self.run_tool("--demo", "--calendar", self.svg, "--compare", fail=True)
+        self.assertFalse(self.svg.exists())
 
     def test_preflight_and_overwrite(self):
         self.md.write_text("keep me", "utf8")

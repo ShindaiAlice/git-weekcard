@@ -2,6 +2,9 @@
 const zh=document.documentElement.lang==='zh-CN'
 const terminals=[...document.querySelectorAll('.terminal')]
 const palette=document.getElementById('theme')
+const calendarPalette=document.getElementById('calendar-theme')
+const calendar=document.querySelector('.calendar img')
+const calendarExample=document.querySelector('.calendar a.example')
 const card=document.querySelector('.share img')
 const example=document.querySelector('.share a.example')
 const toggles=[...document.querySelectorAll('.compare input')]
@@ -18,6 +21,11 @@ const render=()=>{
   document.querySelector('.notes .comparison').hidden=!compare
   document.querySelector('.notes-sheet').scrollTop=0
   palette.parentElement.dataset.theme=palette.value
+  calendarPalette.value=palette.value
+  calendarPalette.parentElement.dataset.theme=palette.value
+  calendar.src=calendar.dataset[palette.value]
+  calendarExample.href=calendar.src
+  calendarExample.download='calendar'+(palette.value==='classic'?'':'-storybook')+(zh?'.zh-CN.svg':'.svg')
   example.href=card.src
   const suffix=compare?'-compare':''
   example.download=(palette.value==='classic'?'week':'storybook')+suffix+(zh?'.zh-CN.svg':'.svg')
@@ -28,7 +36,7 @@ const render=()=>{
     const source=panel.querySelector('select').value
     const template=code.dataset[source]
     let command=palette.value==='classic'?template.replace(' --theme storybook',''):template
-    if(compare&&!panel.closest('.year'))command+=' --compare'
+    if(compare&&panel.closest('.share,.notes'))command+=' --compare'
     // Wrap between arguments, keeping flags like --theme on one line.
     code.replaceChildren()
     for(const word of command.split(' ')){
@@ -44,6 +52,23 @@ const render=()=>{
 }
 palette.parentElement.hidden=false
 palette.onchange=render
+calendarPalette.parentElement.hidden=false
+calendarPalette.onchange=()=>{
+  palette.value=calendarPalette.value
+  render()
+}
+if(new URLSearchParams(location.search).get('view')==='calendar'){
+  document.getElementById('calendar').checked=true
+}
+const switchLanguage=document.querySelector('nav a[lang]')
+function languageLink(){
+  const url=new URL(switchLanguage.href)
+  if(document.getElementById('calendar').checked)url.searchParams.set('view','calendar')
+  else url.searchParams.delete('view')
+  switchLanguage.href=url.href
+}
+for(const input of document.querySelectorAll('input[name=output]'))input.onchange=languageLink
+languageLink()
 for(const box of toggles){
   box.parentElement.hidden=false
   box.checked=false

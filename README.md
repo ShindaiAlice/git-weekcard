@@ -1,8 +1,8 @@
 # Git Weekcard
 
-Turn a folder of Git repositories into a weekly SVG you can share and a separate Markdown draft for yourself. One Python file. No accounts, packages or model calls.
+Turn a folder of Git repositories into a weekly card, a 12-week calendar and a separate Markdown draft for yourself. One Python file. No accounts, packages or model calls.
 
-[Download git_weekcard.py](https://github.com/ShindaiAlice/git-weekcard/releases/latest/download/git_weekcard.py) · [Interactive preview](https://shindaialice.github.io/git-weekcard/) · [Offline preview](https://github.com/ShindaiAlice/git-weekcard/releases/latest/download/Git-Weekcard-offline.zip) · [简体中文](README.zh-CN.md) · [MIT code](LICENSE) · [Artwork](docs/ARTWORK.md) · [34s demo · 中文](https://github.com/ShindaiAlice/git-weekcard/releases/download/v0.5.0/git-weekcard-zh.mp4)
+[Download git_weekcard.py](https://github.com/ShindaiAlice/git-weekcard/releases/latest/download/git_weekcard.py) · [Interactive preview](https://shindaialice.github.io/git-weekcard/) · [Offline preview](https://github.com/ShindaiAlice/git-weekcard/releases/latest/download/Git-Weekcard-offline.zip) · [简体中文](README.zh-CN.md) · [MIT code](LICENSE) · [Artwork](docs/ARTWORK.md) · [43s demo · 中文](https://github.com/ShindaiAlice/git-weekcard/releases/download/v0.6.0/git-weekcard-zh.mp4)
 
 [![Git Weekcard with a sample of 47 commits in 4 projects across 6 days](docs/preview.png)](https://shindaialice.github.io/git-weekcard/)
 
@@ -16,7 +16,7 @@ python git_weekcard.py --demo --theme storybook --card demo.svg --notes demo.md 
 
 Open `demo.svg` in a browser. Compare the template with the [Markdown draft](examples/weekly.md). The demo uses fictional projects and works without Git.
 
-In the [interactive preview](https://shindaialice.github.io/git-weekcard/), choose **Share card**, **Private notes** or **Year in Git**. Select **View larger** to inspect the sample. Escape returns to the spread. Switching the card palette updates the SVG download and the command together.
+In the [interactive preview](https://shindaialice.github.io/git-weekcard/), choose **Share card**, **12 weeks**, **Private notes** or **Year in Git**. Select **View larger** to inspect the sample. Escape returns to the spread. Switching the card palette updates the SVG download and the command together.
 
 Select **Current directory** to copy a command to run in your terminal. The browser always displays fictional data and never reads your repositories.
 
@@ -25,10 +25,26 @@ The CLI defaults to [Classic](examples/week.svg). Pass `--theme storybook` for [
 | Output | What it includes |
 | --- | --- |
 | [`--card week.svg`](examples/week.svg) | Dates, time zone, daily totals and numbered projects. Up to four projects get colors. The rest share one segment. |
+| [`--calendar history.svg`](examples/calendar-storybook.svg) | 84 daily counts, weekly totals, active days, longest streak and peak day. |
 | [`--notes private.md`](examples/weekly.md) | **Keep private.** Folder names, commit subjects and short commit IDs grouped by project. Edit the draft before sharing. |
 | [`--metro year.json`](examples/metro.json) | Counts for each month of the selected year, using aliases for the five busiest projects. [See the demo year in GitMetro](https://shindaialice.github.io/GitMetro/?example=weekcard). |
 
-The card and JSON omit names, paths, emails, commit messages and hashes. Dates and patterns can still identify work. These counts describe Git history, not productivity.
+Both SVGs and the JSON omit names, paths, emails, commit messages and hashes. Dates and patterns can still identify work. These counts describe Git history, not productivity.
+
+## See twelve weeks on one page
+
+[Try the calendar](https://shindaialice.github.io/git-weekcard/?view=calendar) · [Classic SVG](examples/calendar.svg) · [Storybook SVG](examples/calendar-storybook.svg)
+
+```sh
+python git_weekcard.py --demo --theme storybook --calendar demo.svg
+python git_weekcard.py . --last-week --calendar history.svg --card week.svg --compare
+```
+
+Each column starts on Monday. The last cell is the Sunday of the selected week. The second command covers the last 12 complete weeks and produces a comparison card in the same scan. Use `--calendar` alone for just the calendar, `--week 2025-11-05` for an earlier period or omit dates to include the current week.
+
+Colors scale to the busiest day in the 84-day window. Blank cells mean zero. Streaks stop at the window boundaries and ties show the earliest peak day. If you also generate notes, the commit list still covers just the selected week.
+
+[![Calendar with 155 fictional commits on 49 active days](examples/calendar-storybook.svg)](https://shindaialice.github.io/git-weekcard/?view=calendar)
 
 ## Compare consecutive weeks
 
@@ -90,3 +106,5 @@ python git_weekcard.py --help
 ```
 
 Tests build disposable Git repositories, including a clone and a detached worktree. [Report a problem](https://github.com/ShindaiAlice/git-weekcard/issues) with a fictional reproduction. Remove private paths and commit subjects first.
+
+Optional browser test with Edge and `playwright-core` on the Node path. Run `node scripts/calendar.cjs`. Pass the extracted offline directory as an argument to also verify downloaded bytes.

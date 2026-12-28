@@ -1,0 +1,363 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 508" width="960" height="508" role="img" aria-labelledby="title desc">
+<title id="title">Demo · Git Weekcard · 2025-08-18 to 2025-11-09 UTC</title>
+<desc id="desc">155 commits in 49 active days. Longest streak in 12 weeks, 13 days.</desc>
+<rect x="1" y="1" width="958" height="506" rx="29" fill="#fbfaf6" stroke="#dedfdc" stroke-width="2"/>
+<g font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">
+<rect x="38" y="28" width="42" height="42" rx="12" fill="#1b253e"/>
+<rect x="47" y="48" width="6" height="13" rx="3" fill="#a89aff"/>
+<rect x="56" y="37" width="6" height="24" rx="3" fill="#54d8b8"/>
+<rect x="65" y="43" width="6" height="18" rx="3" fill="#ffa17e"/>
+<text x="94" y="58" fill="#1b253e" font-size="26" font-weight="750" text-anchor="start">Git Weekcard</text>
+<rect x="274" y="34" width="74" height="29" rx="14" fill="#eae6fd"/>
+<text x="311" y="54" fill="#6853e9" font-size="14" font-weight="700" text-anchor="middle">DEMO</text>
+<text x="920" y="56" fill="#59657a" font-size="19" font-weight="500" text-anchor="end">2025-08-18  –  2025-11-09   UTC</text>
+<rect x="40" y="96" width="880" height="2" rx="1" fill="#e3e5e4"/>
+<rect x="40" y="408" width="880" height="2" rx="1" fill="#e3e5e4"/>
+<text x="44" y="145" fill="#42318c" font-size="23" font-weight="700" text-anchor="start">12 weeks</text>
+<text x="39" y="224" fill="#1b253e" font-size="86" font-weight="750" text-anchor="start">155</text>
+<text x="44" y="261" fill="#59657a" font-size="24" font-weight="600" text-anchor="start">commits</text>
+<text x="44" y="320" fill="#1b253e" font-size="20" font-weight="600" text-anchor="start">49 active days</text>
+<text x="44" y="357" fill="#1b253e" font-size="19" font-weight="600" text-anchor="start">Best streak · 13d</text>
+<text x="279" y="163" fill="#59657a" font-size="15" font-weight="600" text-anchor="end">Mon</text>
+<text x="279" y="195" fill="#59657a" font-size="15" font-weight="600" text-anchor="end">Tue</text>
+<text x="279" y="227" fill="#59657a" font-size="15" font-weight="600" text-anchor="end">Wed</text>
+<text x="279" y="259" fill="#59657a" font-size="15" font-weight="600" text-anchor="end">Thu</text>
+<text x="279" y="291" fill="#59657a" font-size="15" font-weight="600" text-anchor="end">Fri</text>
+<text x="279" y="323" fill="#59657a" font-size="15" font-weight="600" text-anchor="end">Sat</text>
+<text x="279" y="355" fill="#59657a" font-size="15" font-weight="600" text-anchor="end">Sun</text>
+<text x="279" y="391" fill="#59657a" font-size="15" font-weight="700" text-anchor="end">Sum</text>
+<text x="319" y="129" fill="#59657a" font-size="14" font-weight="600" text-anchor="middle">8/18</text>
+<g data-date="2025-08-18" data-count="0"><title>2025-08-18 · 0 commits</title>
+<rect x="296" y="143" width="46" height="28" rx="6" fill="#ebebf3"/>
+</g>
+<g data-date="2025-08-19" data-count="1"><title>2025-08-19 · 1 commit</title>
+<rect x="296" y="175" width="46" height="28" rx="6" fill="#d8d3fc"/>
+<text x="319" y="194" fill="#1b253e" font-size="16" font-weight="650" text-anchor="middle">1</text>
+</g>
+<g data-date="2025-08-20" data-count="2"><title>2025-08-20 · 2 commits</title>
+<rect x="296" y="207" width="46" height="28" rx="6" fill="#d8d3fc"/>
+<text x="319" y="226" fill="#1b253e" font-size="16" font-weight="650" text-anchor="middle">2</text>
+</g>
+<g data-date="2025-08-21" data-count="0"><title>2025-08-21 · 0 commits</title>
+<rect x="296" y="239" width="46" height="28" rx="6" fill="#ebebf3"/>
+</g>
+<g data-date="2025-08-22" data-count="1"><title>2025-08-22 · 1 commit</title>
+<rect x="296" y="271" width="46" height="28" rx="6" fill="#d8d3fc"/>
+<text x="319" y="290" fill="#1b253e" font-size="16" font-weight="650" text-anchor="middle">1</text>
+</g>
+<g data-date="2025-08-23" data-count="3"><title>2025-08-23 · 3 commits</title>
+<rect x="296" y="303" width="46" height="28" rx="6" fill="#d8d3fc"/>
+<text x="319" y="322" fill="#1b253e" font-size="16" font-weight="650" text-anchor="middle">3</text>
+</g>
+<g data-date="2025-08-24" data-count="0"><title>2025-08-24 · 0 commits</title>
+<rect x="296" y="335" width="46" height="28" rx="6" fill="#ebebf3"/>
+</g>
+<text x="319" y="391" fill="#1b253e" font-size="16" font-weight="700" text-anchor="middle">7</text>
+<text x="371" y="129" fill="#59657a" font-size="14" font-weight="600" text-anchor="middle">8/25</text>
+<g data-date="2025-08-25" data-count="1"><title>2025-08-25 · 1 commit</title>
+<rect x="348" y="143" width="46" height="28" rx="6" fill="#d8d3fc"/>
+<text x="371" y="162" fill="#1b253e" font-size="16" font-weight="650" text-anchor="middle">1</text>
+</g>
+<g data-date="2025-08-26" data-count="2"><title>2025-08-26 · 2 commits</title>
+<rect x="348" y="175" width="46" height="28" rx="6" fill="#d8d3fc"/>
+<text x="371" y="194" fill="#1b253e" font-size="16" font-weight="650" text-anchor="middle">2</text>
+</g>
+<g data-date="2025-08-27" data-count="1"><title>2025-08-27 · 1 commit</title>
+<rect x="348" y="207" width="46" height="28" rx="6" fill="#d8d3fc"/>
+<text x="371" y="226" fill="#1b253e" font-size="16" font-weight="650" text-anchor="middle">1</text>
+</g>
+<g data-date="2025-08-28" data-count="0"><title>2025-08-28 · 0 commits</title>
+<rect x="348" y="239" width="46" height="28" rx="6" fill="#ebebf3"/>
+</g>
+<g data-date="2025-08-29" data-count="0"><title>2025-08-29 · 0 commits</title>
+<rect x="348" y="271" width="46" height="28" rx="6" fill="#ebebf3"/>
+</g>
+<g data-date="2025-08-30" data-count="3"><title>2025-08-30 · 3 commits</title>
+<rect x="348" y="303" width="46" height="28" rx="6" fill="#d8d3fc"/>
+<text x="371" y="322" fill="#1b253e" font-size="16" font-weight="650" text-anchor="middle">3</text>
+</g>
+<g data-date="2025-08-31" data-count="0"><title>2025-08-31 · 0 commits</title>
+<rect x="348" y="335" width="46" height="28" rx="6" fill="#ebebf3"/>
+</g>
+<text x="371" y="391" fill="#1b253e" font-size="16" font-weight="700" text-anchor="middle">7</text>
+<text x="423" y="129" fill="#59657a" font-size="14" font-weight="600" text-anchor="middle">9/1</text>
+<g data-date="2025-09-01" data-count="3"><title>2025-09-01 · 3 commits</title>
+<rect x="400" y="143" width="46" height="28" rx="6" fill="#d8d3fc"/>
+<text x="423" y="162" fill="#1b253e" font-size="16" font-weight="650" text-anchor="middle">3</text>
+</g>
+<g data-date="2025-09-02" data-count="1"><title>2025-09-02 · 1 commit</title>
+<rect x="400" y="175" width="46" height="28" rx="6" fill="#d8d3fc"/>
+<text x="423" y="194" fill="#1b253e" font-size="16" font-weight="650" text-anchor="middle">1</text>
+</g>
+<g data-date="2025-09-03" data-count="1"><title>2025-09-03 · 1 commit</title>
+<rect x="400" y="207" width="46" height="28" rx="6" fill="#d8d3fc"/>
+<text x="423" y="226" fill="#1b253e" font-size="16" font-weight="650" text-anchor="middle">1</text>
+</g>
+<g data-date="2025-09-04" data-count="0"><title>2025-09-04 · 0 commits</title>
+<rect x="400" y="239" width="46" height="28" rx="6" fill="#ebebf3"/>
+</g>
+<g data-date="2025-09-05" data-count="0"><title>2025-09-05 · 0 commits</title>
+<rect x="400" y="271" width="46" height="28" rx="6" fill="#ebebf3"/>
+</g>
+<g data-date="2025-09-06" data-count="2"><title>2025-09-06 · 2 commits</title>
+<rect x="400" y="303" width="46" height="28" rx="6" fill="#d8d3fc"/>
+<text x="423" y="322" fill="#1b253e" font-size="16" font-weight="650" text-anchor="middle">2</text>
+</g>
+<g data-date="2025-09-07" data-count="0"><title>2025-09-07 · 0 commits</title>
+<rect x="400" y="335" width="46" height="28" rx="6" fill="#ebebf3"/>
+</g>
+<text x="423" y="391" fill="#1b253e" font-size="16" font-weight="700" text-anchor="middle">7</text>
+<text x="475" y="129" fill="#59657a" font-size="14" font-weight="600" text-anchor="middle">9/8</text>
+<g data-date="2025-09-08" data-count="0"><title>2025-09-08 · 0 commits</title>
+<rect x="452" y="143" width="46" height="28" rx="6" fill="#ebebf3"/>
+</g>
+<g data-date="2025-09-09" data-count="3"><title>2025-09-09 · 3 commits</title>
+<rect x="452" y="175" width="46" height="28" rx="6" fill="#d8d3fc"/>
+<text x="475" y="194" fill="#1b253e" font-size="16" font-weight="650" text-anchor="middle">3</text>
+</g>
+<g data-date="2025-09-10" data-count="4"><title>2025-09-10 · 4 commits</title>
+<rect x="452" y="207" width="46" height="28" rx="6" fill="#a8a2f3"/>
+<text x="475" y="226" fill="#1b253e" font-size="16" font-weight="650" text-anchor="middle">4</text>
+</g>
+<g data-date="2025-09-11" data-count="2"><title>2025-09-11 · 2 commits</title>
+<rect x="452" y="239" width="46" height="28" rx="6" fill="#d8d3fc"/>
+<text x="475" y="258" fill="#1b253e" font-size="16" font-weight="650" text-anchor="middle">2</text>
+</g>
+<g data-date="2025-09-12" data-count="5"><title>2025-09-12 · 5 commits</title>
+<rect x="452" y="271" width="46" height="28" rx="6" fill="#a8a2f3"/>
+<text x="475" y="290" fill="#1b253e" font-size="16" font-weight="650" text-anchor="middle">5</text>
+</g>
+<g data-date="2025-09-13" data-count="1"><title>2025-09-13 · 1 commit</title>
+<rect x="452" y="303" width="46" height="28" rx="6" fill="#d8d3fc"/>
+<text x="475" y="322" fill="#1b253e" font-size="16" font-weight="650" text-anchor="middle">1</text>
+</g>
+<g data-date="2025-09-14" data-count="0"><title>2025-09-14 · 0 commits</title>
+<rect x="452" y="335" width="46" height="28" rx="6" fill="#ebebf3"/>
+</g>
+<text x="475" y="391" fill="#1b253e" font-size="16" font-weight="700" text-anchor="middle">15</text>
+<text x="527" y="129" fill="#59657a" font-size="14" font-weight="600" text-anchor="middle">9/15</text>
+<g data-date="2025-09-15" data-count="1"><title>2025-09-15 · 1 commit</title>
+<rect x="504" y="143" width="46" height="28" rx="6" fill="#d8d3fc"/>
+<text x="527" y="162" fill="#1b253e" font-size="16" font-weight="650" text-anchor="middle">1</text>
+</g>
+<g data-date="2025-09-16" data-count="4"><title>2025-09-16 · 4 commits</title>
+<rect x="504" y="175" width="46" height="28" rx="6" fill="#a8a2f3"/>
+<text x="527" y="194" fill="#1b253e" font-size="16" font-weight="650" text-anchor="middle">4</text>
+</g>
+<g data-date="2025-09-17" data-count="1"><title>2025-09-17 · 1 commit</title>
+<rect x="504" y="207" width="46" height="28" rx="6" fill="#d8d3fc"/>
+<text x="527" y="226" fill="#1b253e" font-size="16" font-weight="650" text-anchor="middle">1</text>
+</g>
+<g data-date="2025-09-18" data-count="0"><title>2025-09-18 · 0 commits</title>
+<rect x="504" y="239" width="46" height="28" rx="6" fill="#ebebf3"/>
+</g>
+<g data-date="2025-09-19" data-count="2"><title>2025-09-19 · 2 commits</title>
+<rect x="504" y="271" width="46" height="28" rx="6" fill="#d8d3fc"/>
+<text x="527" y="290" fill="#1b253e" font-size="16" font-weight="650" text-anchor="middle">2</text>
+</g>
+<g data-date="2025-09-20" data-count="0"><title>2025-09-20 · 0 commits</title>
+<rect x="504" y="303" width="46" height="28" rx="6" fill="#ebebf3"/>
+</g>
+<g data-date="2025-09-21" data-count="0"><title>2025-09-21 · 0 commits</title>
+<rect x="504" y="335" width="46" height="28" rx="6" fill="#ebebf3"/>
+</g>
+<text x="527" y="391" fill="#1b253e" font-size="16" font-weight="700" text-anchor="middle">8</text>
+<text x="579" y="129" fill="#59657a" font-size="14" font-weight="600" text-anchor="middle">9/22</text>
+<g data-date="2025-09-22" data-count="3"><title>2025-09-22 · 3 commits</title>
+<rect x="556" y="143" width="46" height="28" rx="6" fill="#d8d3fc"/>
+<text x="579" y="162" fill="#1b253e" font-size="16" font-weight="650" text-anchor="middle">3</text>
+</g>
+<g data-date="2025-09-23" data-count="0"><title>2025-09-23 · 0 commits</title>
+<rect x="556" y="175" width="46" height="28" rx="6" fill="#ebebf3"/>
+</g>
+<g data-date="2025-09-24" data-count="0"><title>2025-09-24 · 0 commits</title>
+<rect x="556" y="207" width="46" height="28" rx="6" fill="#ebebf3"/>
+</g>
+<g data-date="2025-09-25" data-count="2"><title>2025-09-25 · 2 commits</title>
+<rect x="556" y="239" width="46" height="28" rx="6" fill="#d8d3fc"/>
+<text x="579" y="258" fill="#1b253e" font-size="16" font-weight="650" text-anchor="middle">2</text>
+</g>
+<g data-date="2025-09-26" data-count="4"><title>2025-09-26 · 4 commits</title>
+<rect x="556" y="271" width="46" height="28" rx="6" fill="#a8a2f3"/>
+<text x="579" y="290" fill="#1b253e" font-size="16" font-weight="650" text-anchor="middle">4</text>
+</g>
+<g data-date="2025-09-27" data-count="1"><title>2025-09-27 · 1 commit</title>
+<rect x="556" y="303" width="46" height="28" rx="6" fill="#d8d3fc"/>
+<text x="579" y="322" fill="#1b253e" font-size="16" font-weight="650" text-anchor="middle">1</text>
+</g>
+<g data-date="2025-09-28" data-count="0"><title>2025-09-28 · 0 commits</title>
+<rect x="556" y="335" width="46" height="28" rx="6" fill="#ebebf3"/>
+</g>
+<text x="579" y="391" fill="#1b253e" font-size="16" font-weight="700" text-anchor="middle">10</text>
+<text x="631" y="129" fill="#59657a" font-size="14" font-weight="600" text-anchor="middle">9/29</text>
+<g data-date="2025-09-29" data-count="2"><title>2025-09-29 · 2 commits</title>
+<rect x="608" y="143" width="46" height="28" rx="6" fill="#d8d3fc"/>
+<text x="631" y="162" fill="#1b253e" font-size="16" font-weight="650" text-anchor="middle">2</text>
+</g>
+<g data-date="2025-09-30" data-count="2"><title>2025-09-30 · 2 commits</title>
+<rect x="608" y="175" width="46" height="28" rx="6" fill="#d8d3fc"/>
+<text x="631" y="194" fill="#1b253e" font-size="16" font-weight="650" text-anchor="middle">2</text>
+</g>
+<g data-date="2025-10-01" data-count="0"><title>2025-10-01 · 0 commits</title>
+<rect x="608" y="207" width="46" height="28" rx="6" fill="#ebebf3"/>
+</g>
+<g data-date="2025-10-02" data-count="0"><title>2025-10-02 · 0 commits</title>
+<rect x="608" y="239" width="46" height="28" rx="6" fill="#ebebf3"/>
+</g>
+<g data-date="2025-10-03" data-count="1"><title>2025-10-03 · 1 commit</title>
+<rect x="608" y="271" width="46" height="28" rx="6" fill="#d8d3fc"/>
+<text x="631" y="290" fill="#1b253e" font-size="16" font-weight="650" text-anchor="middle">1</text>
+</g>
+<g data-date="2025-10-04" data-count="0"><title>2025-10-04 · 0 commits</title>
+<rect x="608" y="303" width="46" height="28" rx="6" fill="#ebebf3"/>
+</g>
+<g data-date="2025-10-05" data-count="0"><title>2025-10-05 · 0 commits</title>
+<rect x="608" y="335" width="46" height="28" rx="6" fill="#ebebf3"/>
+</g>
+<text x="631" y="391" fill="#1b253e" font-size="16" font-weight="700" text-anchor="middle">5</text>
+<text x="683" y="129" fill="#59657a" font-size="14" font-weight="600" text-anchor="middle">10/6</text>
+<g data-date="2025-10-06" data-count="0"><title>2025-10-06 · 0 commits</title>
+<rect x="660" y="143" width="46" height="28" rx="6" fill="#ebebf3"/>
+</g>
+<g data-date="2025-10-07" data-count="1"><title>2025-10-07 · 1 commit</title>
+<rect x="660" y="175" width="46" height="28" rx="6" fill="#d8d3fc"/>
+<text x="683" y="194" fill="#1b253e" font-size="16" font-weight="650" text-anchor="middle">1</text>
+</g>
+<g data-date="2025-10-08" data-count="0"><title>2025-10-08 · 0 commits</title>
+<rect x="660" y="207" width="46" height="28" rx="6" fill="#ebebf3"/>
+</g>
+<g data-date="2025-10-09" data-count="0"><title>2025-10-09 · 0 commits</title>
+<rect x="660" y="239" width="46" height="28" rx="6" fill="#ebebf3"/>
+</g>
+<g data-date="2025-10-10" data-count="2"><title>2025-10-10 · 2 commits</title>
+<rect x="660" y="271" width="46" height="28" rx="6" fill="#d8d3fc"/>
+<text x="683" y="290" fill="#1b253e" font-size="16" font-weight="650" text-anchor="middle">2</text>
+</g>
+<g data-date="2025-10-11" data-count="0"><title>2025-10-11 · 0 commits</title>
+<rect x="660" y="303" width="46" height="28" rx="6" fill="#ebebf3"/>
+</g>
+<g data-date="2025-10-12" data-count="0"><title>2025-10-12 · 0 commits</title>
+<rect x="660" y="335" width="46" height="28" rx="6" fill="#ebebf3"/>
+</g>
+<text x="683" y="391" fill="#1b253e" font-size="16" font-weight="700" text-anchor="middle">3</text>
+<text x="735" y="129" fill="#59657a" font-size="14" font-weight="600" text-anchor="middle">10/13</text>
+<g data-date="2025-10-13" data-count="2"><title>2025-10-13 · 2 commits</title>
+<rect x="712" y="143" width="46" height="28" rx="6" fill="#d8d3fc"/>
+<text x="735" y="162" fill="#1b253e" font-size="16" font-weight="650" text-anchor="middle">2</text>
+</g>
+<g data-date="2025-10-14" data-count="0"><title>2025-10-14 · 0 commits</title>
+<rect x="712" y="175" width="46" height="28" rx="6" fill="#ebebf3"/>
+</g>
+<g data-date="2025-10-15" data-count="0"><title>2025-10-15 · 0 commits</title>
+<rect x="712" y="207" width="46" height="28" rx="6" fill="#ebebf3"/>
+</g>
+<g data-date="2025-10-16" data-count="3"><title>2025-10-16 · 3 commits</title>
+<rect x="712" y="239" width="46" height="28" rx="6" fill="#d8d3fc"/>
+<text x="735" y="258" fill="#1b253e" font-size="16" font-weight="650" text-anchor="middle">3</text>
+</g>
+<g data-date="2025-10-17" data-count="1"><title>2025-10-17 · 1 commit</title>
+<rect x="712" y="271" width="46" height="28" rx="6" fill="#d8d3fc"/>
+<text x="735" y="290" fill="#1b253e" font-size="16" font-weight="650" text-anchor="middle">1</text>
+</g>
+<g data-date="2025-10-18" data-count="0"><title>2025-10-18 · 0 commits</title>
+<rect x="712" y="303" width="46" height="28" rx="6" fill="#ebebf3"/>
+</g>
+<g data-date="2025-10-19" data-count="1"><title>2025-10-19 · 1 commit</title>
+<rect x="712" y="335" width="46" height="28" rx="6" fill="#d8d3fc"/>
+<text x="735" y="354" fill="#1b253e" font-size="16" font-weight="650" text-anchor="middle">1</text>
+</g>
+<text x="735" y="391" fill="#1b253e" font-size="16" font-weight="700" text-anchor="middle">7</text>
+<text x="787" y="129" fill="#59657a" font-size="14" font-weight="600" text-anchor="middle">10/20</text>
+<g data-date="2025-10-20" data-count="0"><title>2025-10-20 · 0 commits</title>
+<rect x="764" y="143" width="46" height="28" rx="6" fill="#ebebf3"/>
+</g>
+<g data-date="2025-10-21" data-count="0"><title>2025-10-21 · 0 commits</title>
+<rect x="764" y="175" width="46" height="28" rx="6" fill="#ebebf3"/>
+</g>
+<g data-date="2025-10-22" data-count="0"><title>2025-10-22 · 0 commits</title>
+<rect x="764" y="207" width="46" height="28" rx="6" fill="#ebebf3"/>
+</g>
+<g data-date="2025-10-23" data-count="2"><title>2025-10-23 · 2 commits</title>
+<rect x="764" y="239" width="46" height="28" rx="6" fill="#d8d3fc"/>
+<text x="787" y="258" fill="#1b253e" font-size="16" font-weight="650" text-anchor="middle">2</text>
+</g>
+<g data-date="2025-10-24" data-count="0"><title>2025-10-24 · 0 commits</title>
+<rect x="764" y="271" width="46" height="28" rx="6" fill="#ebebf3"/>
+</g>
+<g data-date="2025-10-25" data-count="2"><title>2025-10-25 · 2 commits</title>
+<rect x="764" y="303" width="46" height="28" rx="6" fill="#d8d3fc"/>
+<text x="787" y="322" fill="#1b253e" font-size="16" font-weight="650" text-anchor="middle">2</text>
+</g>
+<g data-date="2025-10-26" data-count="0"><title>2025-10-26 · 0 commits</title>
+<rect x="764" y="335" width="46" height="28" rx="6" fill="#ebebf3"/>
+</g>
+<text x="787" y="391" fill="#1b253e" font-size="16" font-weight="700" text-anchor="middle">4</text>
+<text x="839" y="129" fill="#59657a" font-size="14" font-weight="600" text-anchor="middle">10/27</text>
+<g data-date="2025-10-27" data-count="4"><title>2025-10-27 · 4 commits</title>
+<rect x="816" y="143" width="46" height="28" rx="6" fill="#a8a2f3"/>
+<text x="839" y="162" fill="#1b253e" font-size="16" font-weight="650" text-anchor="middle">4</text>
+</g>
+<g data-date="2025-10-28" data-count="6"><title>2025-10-28 · 6 commits</title>
+<rect x="816" y="175" width="46" height="28" rx="6" fill="#a8a2f3"/>
+<text x="839" y="194" fill="#1b253e" font-size="16" font-weight="650" text-anchor="middle">6</text>
+</g>
+<g data-date="2025-10-29" data-count="7"><title>2025-10-29 · 7 commits</title>
+<rect x="816" y="207" width="46" height="28" rx="6" fill="#6151c5"/>
+<text x="839" y="226" fill="#fff" font-size="16" font-weight="650" text-anchor="middle">7</text>
+</g>
+<g data-date="2025-10-30" data-count="6"><title>2025-10-30 · 6 commits</title>
+<rect x="816" y="239" width="46" height="28" rx="6" fill="#a8a2f3"/>
+<text x="839" y="258" fill="#1b253e" font-size="16" font-weight="650" text-anchor="middle">6</text>
+</g>
+<g data-date="2025-10-31" data-count="8"><title>2025-10-31 · 8 commits</title>
+<rect x="816" y="271" width="46" height="28" rx="6" fill="#6151c5"/>
+<text x="839" y="290" fill="#fff" font-size="16" font-weight="650" text-anchor="middle">8</text>
+</g>
+<g data-date="2025-11-01" data-count="3"><title>2025-11-01 · 3 commits</title>
+<rect x="816" y="303" width="46" height="28" rx="6" fill="#d8d3fc"/>
+<text x="839" y="322" fill="#1b253e" font-size="16" font-weight="650" text-anchor="middle">3</text>
+</g>
+<g data-date="2025-11-02" data-count="1"><title>2025-11-02 · 1 commit</title>
+<rect x="816" y="335" width="46" height="28" rx="6" fill="#d8d3fc"/>
+<text x="839" y="354" fill="#1b253e" font-size="16" font-weight="650" text-anchor="middle">1</text>
+</g>
+<text x="839" y="391" fill="#1b253e" font-size="16" font-weight="700" text-anchor="middle">35</text>
+<text x="891" y="129" fill="#59657a" font-size="14" font-weight="600" text-anchor="middle">11/3</text>
+<g data-date="2025-11-03" data-count="7"><title>2025-11-03 · 7 commits</title>
+<rect x="868" y="143" width="46" height="28" rx="6" fill="#6151c5"/>
+<text x="891" y="162" fill="#fff" font-size="16" font-weight="650" text-anchor="middle">7</text>
+</g>
+<g data-date="2025-11-04" data-count="10"><title>2025-11-04 · 10 commits</title>
+<rect x="868" y="175" width="46" height="28" rx="6" fill="#42318c"/>
+<text x="891" y="194" fill="#fff" font-size="16" font-weight="650" text-anchor="middle">10</text>
+</g>
+<g data-date="2025-11-05" data-count="8"><title>2025-11-05 · 8 commits</title>
+<rect x="868" y="207" width="46" height="28" rx="6" fill="#6151c5"/>
+<text x="891" y="226" fill="#fff" font-size="16" font-weight="650" text-anchor="middle">8</text>
+</g>
+<g data-date="2025-11-06" data-count="6"><title>2025-11-06 · 6 commits</title>
+<rect x="868" y="239" width="46" height="28" rx="6" fill="#a8a2f3"/>
+<text x="891" y="258" fill="#1b253e" font-size="16" font-weight="650" text-anchor="middle">6</text>
+</g>
+<g data-date="2025-11-07" data-count="13"><title>2025-11-07 · 13 commits</title>
+<rect x="868" y="271" width="46" height="28" rx="6" fill="#42318c"/>
+<text x="891" y="290" fill="#fff" font-size="16" font-weight="650" text-anchor="middle">13</text>
+</g>
+<g data-date="2025-11-08" data-count="3"><title>2025-11-08 · 3 commits</title>
+<rect x="868" y="303" width="46" height="28" rx="6" fill="#d8d3fc"/>
+<text x="891" y="322" fill="#1b253e" font-size="16" font-weight="650" text-anchor="middle">3</text>
+</g>
+<g data-date="2025-11-09" data-count="0"><title>2025-11-09 · 0 commits</title>
+<rect x="868" y="335" width="46" height="28" rx="6" fill="#ebebf3"/>
+</g>
+<text x="891" y="391" fill="#1b253e" font-size="16" font-weight="700" text-anchor="middle">47</text>
+<text x="44" y="464" fill="#59657a" font-size="17" font-weight="600" text-anchor="start">Peak day  ·  2025-11-07  ·  13 commits</text>
+<text x="733" y="464" fill="#59657a" font-size="15" font-weight="600" text-anchor="end">Less</text>
+<rect x="747" y="448" width="20" height="20" rx="4" fill="#ebebf3"/>
+<rect x="772" y="448" width="20" height="20" rx="4" fill="#d8d3fc"/>
+<rect x="797" y="448" width="20" height="20" rx="4" fill="#a8a2f3"/>
+<rect x="822" y="448" width="20" height="20" rx="4" fill="#6151c5"/>
+<rect x="847" y="448" width="20" height="20" rx="4" fill="#42318c"/>
+<text x="882" y="464" fill="#59657a" font-size="15" font-weight="600" text-anchor="start">More</text>
+</g>
+</svg>

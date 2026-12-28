@@ -13,9 +13,11 @@ from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
-VERSION = "0.5.0"
+VERSION = "0.6.0"
 UTC = timezone.utc
 DAY = timedelta(days=1)
+WEEKS = 12
+DAYS = WEEKS * 7
 DEMO = date(2025, 11, 3)
 COLORS = ("#6853e9", "#21b695", "#ff845b", "#edb333", "#8993aa")
 WEEKDAYS = ("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
@@ -29,6 +31,7 @@ class Activity:
     months: list[int] = field(default_factory=lambda: [0] * 12)
     notes: list[tuple[int, int, str, str]] = field(default_factory=list)
     previous: list[int] = field(default_factory=lambda: [0] * 7)
+    history: list[int] = field(default_factory=list)
 
 
 def discover(root: Path):
@@ -60,7 +63,7 @@ def offset(value):
     return timezone(timedelta(hours=int(hour), minutes=int(minutes)) * (1 if sign == "+" else -1))
 
 
-def collect(root, monday, year, emails, all_authors, notes, metro, zone, compare=False):
+def collect(root, monday, year, emails, all_authors, notes, metro, zone, compare=False, calendar=False):
     rows, seen = [], set()
     start = (monday - date(1970, 1, 1)).days * 86400 - int(zone.utcoffset(None).total_seconds())
     jan = (date(year, 1, 1) - date(1970, 1, 1)).days * 86400
@@ -73,6 +76,8 @@ def collect(root, monday, year, emails, all_authors, notes, metro, zone, compare
         if head.returncode not in (0, 1):
             raise ValueError(f"Cannot read {repo}")
         row = Activity(repo.name)
+        if calendar:
+            row.history = [0] * DAYS
         rows.append(row)
         if head.returncode and not sp.run(git + ["for-each-ref", "--count=1", "refs/heads"], check=True, **opts).stdout:
             continue
@@ -97,13 +102,16 @@ def collect(root, monday, year, emails, all_authors, notes, metro, zone, compare
                 day = (stamp - start) // 86400
                 annual = metro and jan <= stamp < end
                 prior = compare and -7 <= day < 0
-                if not (prior or 0 <= day < 7 or annual) or sha in seen:
+                recent = calendar and 7 - DAYS <= day < 7
+                if not (prior or recent or 0 <= day < 7 or annual) or sha in seen:
                     continue
                 if not all_authors and author.decode("utf-8", "replace").casefold() not in wanted:
                     continue
                 seen.add(sha)
                 if annual:
                     row.months[datetime.fromtimestamp(stamp, UTC).month - 1] += 1
+                if recent:
+                    row.history[day + DAYS - 7] += 1
                 if prior:
                     row.previous[day + 7] += 1
                 if 0 <= day < 7:
@@ -128,8 +136,8 @@ def demo():
         ("sidecar", [0, 1, 0, 1, 2, 0, 0], [0, 0, 0, 5, 4, 0, 6, 2, 8, 5, 7, 0],
          ["Improve error messages", "Update the changelog", "Tag the release"]),
     ]
-    previous = [[2, 4, 2, 1, 4, 1, 0], [1, 1, 3, 2, 0, 2, 0],
-                [0, 1, 2, 3, 3, 0, 0], [1, 0, 0, 0, 1, 0, 1]]
+    previous = [[2, 4, 2, 1, 4, 1, 0], [1, 1, 4, 4, 2, 2, 0],
+                [0, 1, 1, 1, 1, 0, 0], [1, 0, 0, 0, 1, 0, 1]]
     rows = []
     for i, (name, days, months, titles) in enumerate(samples):
         row = Activity(name, days, months, previous=previous[i])
@@ -215,33 +223,10 @@ def markdown(rows, monday, sample, zone, zh=False, by_day=False, compare=False):
     return "\n".join(result).rstrip() + "\n"
 
 
-def card(rows, monday, sample, zone, zh=False, theme="classic", compare=False):
-    """Draw only counts, dates and rank labels. No Git strings enter this function's output."""
-    active = [r.days for r in rows if sum(r.days)]
-    groups = active[:4]
-    labels = [f"项目 {i + 1:02}" if zh else alias(i + 1) for i in range(len(groups))]
-    if len(active) > 4:
-        groups.append(list(map(sum, zip(*active[4:]))))
-        labels.append("其他" if zh else "others")
-    days = week_totals(rows)
-    previous = week_totals(rows, True) if compare else [0] * 7
-    total, high = sum(days), max(days + previous) or 1
-    title = ("Demo · " if sample else "") + f"Git Weekcard · {monday} to {monday + 6 * DAY} {zone}"
-    weekdays = WEEKDAYS_ZH if zh else WEEKDAYS
-    details = ", ".join(f"{d} {v}" for d, v in zip(weekdays, days))
-    desc = f"{total} commits across {len(active)} projects. {details}."
-    if zh:
-        title = ("示例 · " if sample else "") + f"Git 周卡 · {monday} 至 {monday + 6 * DAY} {zone}"
-        desc = f"{len(active)} 个项目，共 {total} 次提交。{details}。"
-    if compare:
-        before = sum(previous)
-        delta = change(total - before)
-        prior_days = ", ".join(f"{d} {v}" for d, v in zip(weekdays, previous))
-        desc += (f" 前一周从 {monday - 7 * DAY} 开始，共 {before} 次，变化 {delta}。{prior_days}。" if zh else
-                 f" Previous week of {monday - 7 * DAY}: {before} commits. Change {delta}. {prior_days}.")
+def card_frame(title, desc, start, end, zone, sample, zh, theme):
+    """Shared 960 × 508 paper, title, date range and drawing helpers."""
     story = theme == "storybook"
     ink, muted = ("#41273a", "#725362") if story else ("#1b253e", "#59657a")
-    colors = ("#b3315d", "#e6a04e", "#589694", "#996aaa", "#516082") if story else COLORS
     paper, edge, rule = ("#fffaf4", "#ebd4bd", "#eddbc6") if story else ("#fbfaf6", "#dedfdc", "#e3e5e4")
     svg = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 508" width="960" height="508" '
            'role="img" aria-labelledby="title desc">',
@@ -276,13 +261,43 @@ def card(rows, monday, sample, zone, zh=False, theme="classic", compare=False):
     text(94, 58, "Git Weekcard", 26, weight=750)
     if sample:
         rect(274, 34, 74, 29, 14, "#fbe4e8" if story else "#eae6fd")
-        text(311, 54, "示例" if zh else "DEMO", 14, colors[0], 700, "middle")
-    text(920, 56, f"{monday}  –  {monday + 6 * DAY}   {zone}", 19, muted, 500, "end")
+        text(311, 54, "示例" if zh else "DEMO", 14, "#b3315d" if story else COLORS[0], 700, "middle")
+    text(920, 56, f"{start}  –  {end}   {zone}", 19, muted, 500, "end")
     rect(40, 96, 880, 2, 1, rule)
     rect(40, 408, 880, 2, 1, rule)
     if story:
         for y in (97, 409):
             svg.append(f'<path d="M455 {y}h50m-34 0 9-5 9 5-9 5Z" fill="#d79a4a" stroke="#d79a4a"/>')
+    return svg, text, rect, ink, muted
+
+
+def card(rows, monday, sample, zone, zh=False, theme="classic", compare=False):
+    """Draw only counts, dates and rank labels. No Git strings enter this function's output."""
+    active = [r.days for r in rows if sum(r.days)]
+    groups = active[:4]
+    labels = [f"项目 {i + 1:02}" if zh else alias(i + 1) for i in range(len(groups))]
+    if len(active) > 4:
+        groups.append(list(map(sum, zip(*active[4:]))))
+        labels.append("其他" if zh else "others")
+    days = week_totals(rows)
+    previous = week_totals(rows, True) if compare else [0] * 7
+    total, high = sum(days), max(days + previous) or 1
+    title = ("Demo · " if sample else "") + f"Git Weekcard · {monday} to {monday + 6 * DAY} {zone}"
+    weekdays = WEEKDAYS_ZH if zh else WEEKDAYS
+    details = ", ".join(f"{d} {v}" for d, v in zip(weekdays, days))
+    desc = f"{total} commits across {len(active)} projects. {details}."
+    if zh:
+        title = ("示例 · " if sample else "") + f"Git 周卡 · {monday} 至 {monday + 6 * DAY} {zone}"
+        desc = f"{len(active)} 个项目，共 {total} 次提交。{details}。"
+    if compare:
+        before = sum(previous)
+        delta = change(total - before)
+        prior_days = ", ".join(f"{d} {v}" for d, v in zip(weekdays, previous))
+        desc += (f" 前一周从 {monday - 7 * DAY} 开始，共 {before} 次，变化 {delta}。{prior_days}。" if zh else
+                 f" Previous week of {monday - 7 * DAY}: {before} commits. Change {delta}. {prior_days}.")
+    story = theme == "storybook"
+    colors = ("#b3315d", "#e6a04e", "#589694", "#996aaa", "#516082") if story else COLORS
+    svg, text, rect, ink, muted = card_frame(title, desc, monday, monday + 6 * DAY, zone, sample, zh, theme)
     text(38, 213 if compare else 231, f"{total:,}", min(102 if compare else 114, 346 // len(f"{total:,}")), weight=750)
     text(43, 247 if compare else 269, "次提交" if zh else ("commit" if total == 1 else "commits"), 27, muted)
     if compare:
@@ -331,6 +346,74 @@ def card(rows, monday, sample, zone, zh=False, theme="classic", compare=False):
     return "\n".join(svg + ["</g>", "</svg>", ""])
 
 
+def calendar_totals(rows, sample):
+    if not sample:
+        return [sum(day) for day in zip(*(row.history for row in rows))] or [0] * DAYS
+    # Ten earlier fictional weeks, followed by the same two weeks as --compare.
+    earlier = [
+        [0, 1, 2, 0, 1, 3, 0], [1, 2, 1, 0, 0, 3, 0],
+        [3, 1, 1, 0, 0, 2, 0], [0, 3, 4, 2, 5, 1, 0],
+        [1, 4, 1, 0, 2, 0, 0], [3, 0, 0, 2, 4, 1, 0],
+        [2, 2, 0, 0, 1, 0, 0], [0, 1, 0, 0, 2, 0, 0],
+        [2, 0, 0, 3, 1, 0, 1], [0, 0, 0, 2, 0, 2, 0],
+    ]
+    return [n for week in earlier for n in week] + week_totals(rows, True) + week_totals(rows)
+
+
+def calendar_card(days, monday, sample, zone, zh=False, theme="classic"):
+    """One column per week. Only aggregate counts, dates and the UTC offset leave the machine."""
+    start, end = monday - (DAYS - 7) * DAY, monday + 6 * DAY
+    weeks = [sum(days[i:i + 7]) for i in range(0, DAYS, 7)]
+    total, active, peak = sum(days), sum(map(bool, days)), max(days)
+    run = streak = 0
+    for count in days:
+        run = run + 1 if count else 0
+        streak = max(streak, run)
+    title = ("Demo · " if sample else "") + f"Git Weekcard · {start} to {end} {zone}"
+    desc = f"{total} commits in {active} active days. Longest streak in 12 weeks, {streak} days."
+    if zh:
+        title = ("示例 · " if sample else "") + f"Git 周历 · {start} 至 {end} {zone}"
+        desc = f"12 周共 {total} 次提交，{active} 个活跃日。最长连续提交 {streak} 天。"
+    svg, text, rect, ink, muted = card_frame(title, desc, start, end, zone, sample, zh, theme)
+    shades = (("#f3e9e3", "#f5d0c2", "#ed998b", "#b9385f", "#852147") if theme == "storybook" else
+              ("#ebebf3", "#d8d3fc", "#a8a2f3", "#6151c5", "#42318c"))
+    text(44, 145, "12 周日历" if zh else "12 weeks", 23, shades[4], 700)
+    text(39, 224, f"{total:,}", max(11, min(86, 296 // len(f"{total:,}"))), weight=750)
+    text(44, 261, "次提交" if zh else ("commit" if total == 1 else "commits"), 24, muted)
+    text(44, 320, f"{active} 个活跃日" if zh else f"{active} active day{'' if active == 1 else 's'}", 20)
+    text(44, 357, f"最长连续 {streak} 天" if zh else f"Best streak · {streak}d", 19)
+    for d, label in enumerate(WEEKDAYS_ZH if zh else WEEKDAYS):
+        text(279, 163 + 32 * d, label, 15, muted, anchor="end")
+    text(279, 391, "合计" if zh else "Sum", 15, muted, 700, "end")
+    for i, subtotal in enumerate(weeks):
+        x, first = 319 + 52 * i, start + 7 * i * DAY
+        text(x, 129, f"{first.month}/{first.day}", 14, muted, 600, "middle")
+        for d in range(7):
+            value, current = days[i * 7 + d], first + d * DAY
+            y = 157 + d * 32
+            level = (4 * value + peak - 1) // peak if peak else 0
+            hint = f"{current} · {value}" + (" 次提交" if zh else (" commit" if value == 1 else " commits"))
+            svg.append(f'<g data-date="{current}" data-count="{value}"><title>{hint}</title>')
+            rect(x - 23, y - 14, 46, 28, 6, shades[level])
+            if value:
+                text(x, y + 5, value, min(16, max(8, 61 // len(str(value)))),
+                     "#fff" if level >= 3 else ink, 650, "middle")
+            svg.append("</g>")
+        text(x, 391, subtotal, min(16, max(8, 64 // len(str(subtotal)))), ink, 700, "middle")
+    if peak:
+        best = start + days.index(peak) * DAY
+        highlight = (f"单日最多  ·  {best}  ·  {peak:,} 次" if zh else
+                     f"Peak day  ·  {best}  ·  {peak:,} commit{'' if peak == 1 else 's'}")
+    else:
+        highlight = "这 12 周没有匹配的提交" if zh else "No matching commits in these 12 weeks"
+    text(44, 464, highlight, 17, muted)
+    text(733, 464, "少" if zh else "Less", 15, muted, anchor="end")
+    for i, shade in enumerate(shades):
+        rect(747 + i * 25, 448, 20, 20, 4, shade)
+    text(882, 464, "多" if zh else "More", 15, muted)
+    return "\n".join(svg + ["</g>", "</svg>", ""])
+
+
 def export(outputs, force, quiet=False):
     paths = set()
     for path, (suffix, _) in outputs:
@@ -361,6 +444,7 @@ def main(argv=None):
     authors.add_argument("--email", action="append", default=[], help="exact author email, repeatable")
     authors.add_argument("--all-authors", action="store_true", help="include everyone instead of Git user.email")
     p.add_argument("--card", type=Path, metavar="FILE.svg", help="share card (week.svg if no outputs specified)")
+    p.add_argument("--calendar", type=Path, metavar="FILE.svg", help="12-week calendar ending on the selected Sunday")
     p.add_argument("--compare", action="store_true", help="compare daily counts to the preceding Monday–Sunday week in cards and notes")
     p.add_argument("--theme", choices=["classic", "storybook"], default="classic", help="color palette for the SVG card")
     p.add_argument("--notes", type=Path, metavar="FILE.md", help="private Markdown with commit subjects and IDs")
@@ -376,10 +460,10 @@ def main(argv=None):
         p.error("--group-by day requires --notes FILE.md")
     annual = bool(args.metro or args.metro_link)
     zh = args.lang == "zh"
-    if not (args.notes or annual or args.card):
+    if not (args.notes or annual or args.card or args.calendar):
         args.card = Path("week.svg")
     if args.compare and not (args.notes or args.card):
-        p.error("--compare needs a weekly output. Use --card or --notes with annual options.")
+        p.error("--compare needs a weekly output. Add --card or --notes.")
     selected = DEMO if args.demo else args.week or datetime.now(args.offset).date() - 7 * DAY * args.last_week
     if not 1970 <= selected.year <= 9998:
         p.error("Choose a year from 1970 to 9998.")
@@ -388,13 +472,20 @@ def main(argv=None):
     monday = selected - selected.weekday() * DAY
     try:
         rows = demo() if args.demo else collect(args.root or Path("."), monday, selected.year,
-                                                args.email, args.all_authors, args.notes, annual, args.offset, args.compare)
+                                                args.email, args.all_authors, args.notes, annual, args.offset, args.compare,
+                                                bool(args.calendar))
         rows.sort(key=lambda r: -sum(r.days))
         if not sum(sum(r.days) for r in rows) and (args.card or args.notes):
             print("No matches this week. Check --week and --email.", file=sys.stderr)
         outputs = []
         if args.card:
             outputs.append((args.card, (".svg", card(rows, monday, args.demo, args.offset, zh, args.theme, args.compare))))
+        if args.calendar:
+            days = calendar_totals(rows, args.demo)
+            if not any(days):
+                print("No matches in 12 weeks. Check --week and --email.", file=sys.stderr)
+            calendar = calendar_card(days, monday, args.demo, args.offset, zh, args.theme)
+            outputs.append((args.calendar, (".svg", calendar)))
         if args.notes:
             notes = markdown(rows, monday, args.demo, args.offset, zh, args.group_by == "day", args.compare)
             outputs.append((args.notes, (".md", notes)))
